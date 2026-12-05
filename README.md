@@ -5,7 +5,7 @@ BugOutToolKit is an Android mapping and navigation app. It has several travel mo
 Chris Olsen owns the project. A team of Grok Bots does the coding. Chris tests debug builds on his Moto Razr Ultra, including on-road confirmation.
 
 This app is **not an emergency service**. It does not replace 911 and it does not connect to the 911 system today. ( This is the ultimate goal though. A mapping program that everyone wants to use and can get the user and their family out of a bad situation when needed. It's also designed to incorporate Rescue services into a hazard zone and to maintain the flow of civilians out and rescue in including hardware irraspective of cell towers. Thats what the mesh system is for.) 
-The goal is to make it very nice looking and very intuitive to everyone wants to use it.
+The goal is to make it very nice looking and very intuitive so everyone wants to use it.
 
 ## Travel modes
 
