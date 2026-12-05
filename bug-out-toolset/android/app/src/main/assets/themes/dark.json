@@ -1,0 +1,147 @@
+{
+ "$schema": "../../theme-template/theme-template.json",
+ "id": "stock_dark",
+ "name": "Dark",
+ "creator": "BugOutToolKit",
+ "source": "sampled from /workspace/bugout-shots/0.6.56/04-turn-by-turn-steps.png",
+ "functional": "$ref:functional-locked.json",
+ "colors": {
+  "bg": "#252525",
+  "bg2": "#2C2C2C",
+  "panel": "#1E212A",
+  "ink": "#FFFFFF",
+  "ink2": "#C3C6CF",
+  "rule": "#2A3340",
+  "road": "#343434",
+  "road2": "#3F3F3F",
+  "water": "#3A3D40",
+  "banner": "#0E1116",
+  "bannertxt": "#FFFFFF",
+  "casing": "#F5F5F5",
+  "shield": "#FFFFFF",
+  "accent": "#D9C5FF",
+  "motorway": "#7D7CFD",
+  "trunk": "#986D00",
+  "hwy_casing": "#0B0B0B",
+  "street_casing": "#252525"
+ },
+ "shield_text": "#1A120A",
+ "map_label": "#EDEDED",
+ "speed_limit_sign": {
+  "fill": "#FFFFFF",
+  "text": "#000000"
+ },
+ "type": {
+  "header": "Roboto",
+  "body": "Roboto",
+  "body_min_sp": 14,
+  "road_label_sp": 14,
+  "speed_numeral_sp": 38
+ },
+ "tap_dp": {
+  "min": 48,
+  "critical": 64
+ },
+ "ornament": {
+  "textures": false,
+  "contours": false,
+  "over_map_data": false
+ },
+ "low_power": {
+  "flat": true,
+  "textures": false,
+  "sfumato": false
+ },
+ "hazard_encoding": {
+  "triangle": true,
+  "border_dp": 3,
+  "text_label": true,
+  "mandatory": false
+ },
+ "nav_labels": {
+  "sp": 14,
+  "abbreviations": false
+ },
+ "theme_name_display": {
+  "picker": true,
+  "toast_ms": 2000,
+  "map_banner": false
+ },
+ "functional_exceptions": [],
+ "chips": {
+  "chip_bg": "#1E212A",
+  "chip_fg": "#FFFFFF",
+  "chip_border": "#F0F1F2",
+  "chip_icon": "#FFFFFF"
+ },
+ "eta_fg": "#7FD8A0",
+ "over_limit_fg": "#E69F00",
+ "satellite_best_guess": {
+  "status": "PROVISIONAL",
+  "note": "Best guess per Chris 2026-10-21 (SATELLITE-BEST-GUESS-RULE.md). Satellite view not live; replaced later by outline/color logic. Do not tune further.",
+  "route_casing": "#0B0D12",
+  "route_casing_extra_width_dp": 4,
+  "route_core": "locked functional route colors (unchanged)",
+  "label_text": "#FFFFFF",
+  "label_halo": "#0B0D12",
+  "label_halo_width_dp": 3,
+  "label_scrim": {
+   "enabled_default": false,
+   "color": "#0B0D12",
+   "opacity": 0.45,
+   "corner_dp": 4
+  },
+  "shield_casing": "#0B0D12",
+  "marker_casing": "#0B0D12",
+  "preview_rule": "any satellite mock uses a synthetic texture labeled 'synthetic, not real imagery'"
+ },
+ "you_label": {
+  "bg": "#56B4E9",
+  "fg": "#0B0D12",
+  "border": "#0B0D12",
+  "border_dp": 1
+ },
+ "map_pin": {
+  "fill": "#FFFFFF",
+  "keyline": "#0B0D12"
+ },
+ "route_nav": {
+  "color": "#FFF6C4",
+  "casing": "#0E1116",
+  "rim": "#E6E1E5",
+  "name": "codex ivory (vc117: core HELD, spec #56B4E9 = locked YOU cyan)",
+  "style": "solid",
+  "width": {
+   "zoom_dp": {
+    "10": 4,
+    "13": 5,
+    "16": 6,
+    "18": 7
+   },
+   "rule": "vc117 (Da Vinci dbb16467): solid core; inner ring (casing) +2dp per side; outer rim +1dp per side beyond the ring; width = min(core + selected 1 + 3D 1, 8); no glow in 3D",
+   "casing_extra_dp_per_side": 2,
+   "rim_extra_dp_per_side": 1
+  },
+  "satellite": {
+   "color": "#FFF6C4",
+   "casing": "#0B0D12"
+  },
+  "z_order": "above errand+family, below bug-out"
+ },
+ "route_shield": {
+  "style": "mutcd",
+  "interstate": {
+   "bg": "#033977",
+   "fg": "#FFFFFF",
+   "border": "#F5F5F5",
+   "border_dp": 1
+  },
+  "us_state": {
+   "bg": "#FFFFFF",
+   "fg": "#000000",
+   "border": "#F5F5F5",
+   "border_dp": 1
+  }
+ },
+ "status_warn_fg": "#E69F00"
+}

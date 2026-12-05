@@ -1,0 +1,10 @@
+{
+  "bind": "10.67.0.1",
+  "bind_interface": "",
+  "port": 51821,
+  "data_dir": "C:\\Users\\skiiw\\btk-relay\\data",
+  "require_global_ipv6": true,
+  "wg_endpoints_file": "C:\\Users\\skiiw\\btk-relay\\data\\wg-endpoints.txt",
+  "firewall_check_cmd": [],
+  "firewall_expect_sha": ""
+}

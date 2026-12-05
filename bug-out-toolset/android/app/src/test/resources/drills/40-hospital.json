@@ -1,0 +1,14 @@
+[
+{"id":"D68","title":"Official feed says Diverting -> pin red + hint, no push",
+ "steps":[{"tMin":0,"hospital":[{"hospital":"Baylor","status":"DIVERTING","official":true}],"expect":{"hospitalPin":{"hospital":"Baylor","textContains":"Diverting","hint":true,"push":false}}}]},
+{"id":"D68-display","title":"Official Diverting -> pin text + hint (display half of D68)",
+ "steps":[{"tMin":0,"hospital":[{"hospital":"Baylor","status":"DIVERTING","official":true}],"expect":{"hospitalPin":{"hospital":"Baylor","textContains":"Diverting","hint":true,"stale":false}}}]},
+{"id":"D69","title":"2 ground reports only, NORMAL -> 'ground reports: diverting', no push",
+ "steps":[{"tMin":0,"hospital":[{"hospital":"Baylor","status":"DIVERTING","key":"a"},{"hospital":"Baylor","status":"DIVERTING","key":"b"}],"expect":{"hospitalPin":{"hospital":"Baylor","textContains":"ground reports: diverting","push":false}}}]},
+{"id":"D69-gd","title":"2 ground reports, GRID_DOWN -> still no push (hospital status never a crowd push)","feeds":[{"id":"nws_cap","intervalMin":1}],
+ "steps":[{"tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"hospital":[{"hospital":"Baylor","status":"DIVERTING","key":"a"},{"hospital":"Baylor","status":"DIVERTING","key":"b"},{"hospital":"Baylor","status":"DIVERTING","key":"c"}],"expect":{"mode":"GRID_DOWN","hospitalPin":{"hospital":"Baylor","push":false}}}]},
+{"id":"D69-one","title":"1 ground report -> 'possible, 1 ground report'",
+ "steps":[{"tMin":0,"hospital":[{"hospital":"Baylor","status":"DIVERTING","key":"a"}],"expect":{"hospitalPin":{"hospital":"Baylor","textContains":"possible, 1 ground report","push":false}}}]},
+{"id":"D70","title":"Official status 2 h old -> greyed (stale), labeled with age",
+ "steps":[{"tMin":0,"hospital":[{"hospital":"Baylor","status":"BUSY","official":true,"ageMin":120}],"expect":{"hospitalPin":{"hospital":"Baylor","stale":true,"textContains":"status from 2h"}}}]}
+]

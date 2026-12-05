@@ -1,0 +1,54 @@
+﻿The frequencies used by a typical cell phone are:
+
+* **850 MHz (AMPS)**: This is the original analog cell phone standard. It is no longer used in the United States, but it is still used in some other countries.
+* **900 MHz (GSM)**: This is the most common digital cell phone standard. It is used in most countries around the world.
+* **1900 MHz (PCS)**: This is another digital cell phone standard that is used in the United States.
+* **1700 MHz (AWS)**: This is a newer digital cell phone standard that is used in the United States.
+* **700 MHz (LTE)**: This is the latest and most advanced digital cell phone standard. It is used in most countries around the world.
+
+In addition to these frequencies, cell phones also use frequencies in the 2.4 GHz and 5 GHz bands for Wi-Fi and Bluetooth.
+
+Question:Can you design a program that combines all data from all the radios in a cellphone, into a streamlined process in the event of loss of Cellphone coverage, that will allow the radios in the cellphones to create a data web using close cellphones within frequency range till a connection with an institution or cell tower can be established?
+
+Draft 1
+Yes, I can design a program that combines all data from all the radios in a cellphone, into a streamlined process in the event of loss of Cellphone coverage, that will allow the radios in the cellphones to create a data web using close cellphones within frequency range till a connection with an institution or cell tower can be established.
+
+The program would need to be able to:
+
+* Collect data from all of the radios in a cellphone.
+* Analyze the data to determine which cellphones are in range of each other.
+* Create a data web by connecting the cellphones that are in range of each other.
+* Allow the cellphones to communicate with each other through the data web.
+* Automatically reconnect the cellphones to the cell tower when they are in range.
+
+This program would be useful in situations where there is no cell phone coverage, such as in a natural disaster or in a remote area. It would allow people to stay connected with each other and to access information even when they are not connected to a cell tower.
+
+The program would be challenging to develop, but it is possible with the right technologies and resources.
+
+Draft 2
+Sure, I can design a program that combines all data from all the radios in a cellphone, into a streamlined process in the event of loss of Cellphone coverage, that will allow the radios in the cellphones to create a data web using close cellphones within frequency range till a connection with an institution or cell tower can be established.
+
+Here is a possible algorithm:
+
+1. Each cellphone would periodically scan the area for other cellphones that are within range.
+2. When a cellphone finds another cellphone, it would send a message to that cellphone with its location and the strength of the signal.
+3. The cellphone that received the message would add the sending cellphone to its list of neighbors.
+4. If a cellphone loses connection with its cell tower, it would continue to scan the area for other cellphones that are within range.
+5. If a cellphone finds another cellphone that is within range, it would send a message to that cellphone with its location and the strength of the signal.
+6. The cellphone that received the message would add the sending cellphone to its list of neighbors.
+7. This process would continue until a cellphone finds a cellphone that is connected to a cell tower or until the cellphone runs out of battery.
+
+This program would allow cellphones to create a data web using close cellphones within frequency range till a connection with an institution or cell tower can be established. This would be useful in situations where there is no cell phone coverage, such as in a disaster area or in a remote area.
+
+Draft 3
+
+Yes, I can design a program that combines all data from all the radios in a cellphone into a streamlined process in the event of loss of Cellphone coverage, that will allow the radios in the cellphones to create a data web using close cellphones within frequency range till a connection with an institution or cell tower can be established.
+
+The program would use a technique called "mesh networking" to create a network of connected devices that can communicate with each other even without a connection to a central network. This would allow people to stay connected even if they are in an area with no cell phone coverage.
+
+The program would work by having each cellphone send out a signal to other nearby cellphones. If a cellphone receives a signal from another cellphone, it would store that information and then send out its own signal to other cellphones. This would create a network of connected devices that could communicate with each other even if they are not connected to a central network.
+
+The program would be useful in a number of situations, such as when people are in an area with no cell phone coverage or when there is a natural disaster that disrupts cell phone service. It would also be useful for people who want to stay connected with friends and family when they are traveling or when they are in a crowded area.
+
+
+

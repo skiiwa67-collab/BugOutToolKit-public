@@ -1,0 +1,40 @@
+[
+{"id":"D47","title":"GRID_DOWN hysteresis: 0.80 TOP -> 0.68 stays TOP -> 0.64 for 10 min -> WATCH; new report at min 9 resets","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"params":{"defaultWeight":0.552786},"reports":[{"key":"k1"},{"key":"k2","northMi":1}],"expect":{"level":"TOP"}},
+ {"tMin":14,"params":{"defaultWeight":0.434315},"expect":{"level":"TOP"}},
+ {"tMin":15,"params":{"defaultWeight":0.4},"expect":{"level":"TOP"}},
+ {"tMin":24,"note":"min 9 below: new report","reports":[{"key":"k3","northMi":2}],"expect":{"level":"TOP"}},
+ {"tMin":25,"clearReports":true,"reports":[{"key":"k1"},{"key":"k2","northMi":1}],"expect":{"level":"TOP"}},
+ {"tMin":34,"expect":{"level":"TOP"}},
+ {"tMin":35,"expect":{"level":"WATCH","push":false}}]},
+{"id":"D49","title":"gridDownTopC = 0.99 accepted with a settings warning","params":{"gridDownTopC":0.99},"steps":[{"tMin":0,"expect":{"warning":"gridDownTopC"}}]},
+{"id":"D50","title":"1 default report -> C 0.5, 'Possible - 1 ground report', no TOP","steps":[
+ {"tMin":0,"reports":[{"key":"k1"}],"expect":{"groups":1,"level":"WATCH","labelContains":"Possible – 1 ground report","push":false}}]},
+{"id":"D51","title":"THRESH-3 (Chris 9:01 CT): GRID_DOWN, 1 trusted report (track 5/0), severity 5 inside cone -> TOP push, no 2nd report needed","feeds":[{"id":"nws_cap","intervalMin":1}],
+ 
+ "steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},{"tMin":13,"reports":[{"key":"k1","track":[5,0],"severity":5,"cone":"inside","stormTrack":"toward"}],"expect":{"level":"TOP","push":true}}]},
+{"id":"D51-display","title":"GRID_DOWN: 1 report, track 5/0 -> TOP shown (display half of D51)","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1","track":[5,0]}],"expect":{"level":"TOP","cAtLeast":0.7499}}]},
+{"id":"D51-normal","title":"NORMAL: 1 report, track 5/0 -> shown, no push","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[
+ {"tMin":1,"poll":{"nws_cap":"good"},"reports":[{"key":"k1","track":[5,0]}],"expect":{"mode":"NORMAL","push":false}}]},
+{"id":"D52","title":"track 4/0 (graded < 5) -> no upgrade, stays possible","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1","track":[4,0]}],"expect":{"cBelow":0.51,"labelContains":"Possible – 1 ground report","push":false}}]},
+{"id":"D53-up","title":"track 8/1 -> 0.818 -> upgrade","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},{"tMin":13,"reports":[{"key":"k1","track":[8,1]}],"expect":{"cAtLeast":0.7499,"level":"TOP"}}]},
+{"id":"D53-none","title":"track 7/2 -> 0.727 -> no upgrade","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},{"tMin":13,"reports":[{"key":"k1","track":[7,2]}],"expect":{"cBelow":0.51,"level":"WATCH"}}]},
+{"id":"D54","title":"THRESH-3 (Chris 9:01 CT): GRID_DOWN, lone report + matching photo (2 min, 15 deg), severity 5 inside cone -> TOP push","feeds":[{"id":"nws_cap","intervalMin":1}],
+ 
+ "steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},{"tMin":13,"reports":[{"key":"k1","bearingDeg":90,"photo":{"ageMin":2,"bearingDeg":105},"severity":5,"cone":"inside","stormTrack":"toward"}],"expect":{"level":"TOP","push":true}}]},
+{"id":"D54-display","title":"GRID_DOWN: matching photo -> TOP shown","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1","bearingDeg":90,"photo":{"ageMin":2,"bearingDeg":105}}],"expect":{"level":"TOP"}}]},
+{"id":"D54-normal","title":"NORMAL: matching photo -> no push","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[
+ {"tMin":1,"poll":{"nws_cap":"good"},"reports":[{"key":"k1","bearingDeg":90,"photo":{"ageMin":2,"bearingDeg":105}}],"expect":{"push":false}}]},
+{"id":"D54-old","title":"Photo 20 min old -> no boost","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1","bearingDeg":90,"photo":{"ageMin":20,"bearingDeg":95}}],"expect":{"cBelow":0.51,"push":false}}]},
+{"id":"D54-gallery","title":"Gallery (not on-device) photo -> no boost","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1","photo":{"ageMin":1,"onDevice":false}}],"expect":{"cBelow":0.51,"push":false}}]},
+{"id":"D55","title":"min independent = 1: lone default report stays below TOP; trusted lone report -> TOP push (GRID_DOWN) + settings warning","feeds":[{"id":"nws_cap","intervalMin":1}],"params":{"gridDownMinIndependent":1},"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1"}],"expect":{"level":"WATCH","push":false,"warning":"gridDownMinIndependent"}},
+ {"tMin":14,"clearReports":true,"reports":[{"key":"k2","track":[5,0]}],"expect":{"level":"TOP","push":true}}]},
+{"id":"D55-normal","title":"min independent = 1, officials up: trusted lone report never pushes","feeds":[{"id":"nws_cap","intervalMin":1}],"params":{"gridDownMinIndependent":1},"steps":[
+ {"tMin":1,"poll":{"nws_cap":"good"},"reports":[{"key":"k2","track":[5,0]}],"expect":{"push":false}}]}
+]

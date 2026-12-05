@@ -1,0 +1,497 @@
+{
+ "viewport": 48,
+ "orientation": "art drawn with plume toward +x; generic diagram, never rotated",
+ "placement": "gutter column on the end side with a leader line to each anchor",
+ "variants": {
+  "escape": [
+   {
+    "id": "source",
+    "key": "enc10_source",
+    "anchor": [
+     7,
+     38.6
+    ]
+   },
+   {
+    "id": "wind",
+    "key": "enc10_wind",
+    "anchor": [
+     45,
+     34
+    ]
+   },
+   {
+    "id": "plume",
+    "key": "enc10_plume",
+    "anchor": [
+     45,
+     44
+    ]
+   },
+   {
+    "id": "you",
+    "key": "enc10_you",
+    "anchor": [
+     31.2,
+     17.6
+    ]
+   },
+   {
+    "id": "escape",
+    "key": "enc10_go_this_way",
+    "anchor": [
+     33,
+     9
+    ]
+   },
+   {
+    "id": "upwind",
+    "key": "enc10_then_upwind",
+    "anchor": [
+     18.4,
+     4.0
+    ]
+   },
+   {
+    "id": "safe",
+    "key": "enc10_safe",
+    "anchor": [
+     5.4,
+     2.4
+    ]
+   }
+  ],
+  "shelter": [
+   {
+    "id": "source",
+    "key": "enc10_source",
+    "anchor": [
+     7,
+     32.6
+    ]
+   },
+   {
+    "id": "wind",
+    "key": "enc10_wind",
+    "anchor": [
+     43,
+     28
+    ]
+   },
+   {
+    "id": "plume",
+    "key": "enc10_plume",
+    "anchor": [
+     45,
+     38
+    ]
+   },
+   {
+    "id": "shelter",
+    "key": "enc10_shelter_here",
+    "anchor": [
+     35.5,
+     28.6
+    ]
+   }
+  ],
+  "calm": [
+   {
+    "id": "calmwind",
+    "key": "enc10_calm_wind",
+    "anchor": [
+     10,
+     7
+    ]
+   },
+   {
+    "id": "risk",
+    "key": "enc10_calm_risk",
+    "anchor": [
+     40,
+     18
+    ]
+   },
+   {
+    "id": "source",
+    "key": "enc10_source",
+    "anchor": [
+     24,
+     31
+    ]
+   },
+   {
+    "id": "shelter",
+    "key": "enc10_shelter_here",
+    "anchor": [
+     38.5,
+     34
+    ]
+   }
+  ],
+  "shelter_wind": [
+   {
+    "id": "alt",
+    "key": "enc10_or_crosswind",
+    "anchor": [
+     38.8,
+     5
+    ]
+   },
+   {
+    "id": "shelter",
+    "key": "enc10_shelter_first",
+    "anchor": [
+     16,
+     12
+    ]
+   },
+   {
+    "id": "you",
+    "key": "enc10_you",
+    "anchor": [
+     33,
+     16
+    ]
+   },
+   {
+    "id": "wind",
+    "key": "enc10_wind",
+    "anchor": [
+     45,
+     34
+    ]
+   },
+   {
+    "id": "source",
+    "key": "enc10_source",
+    "anchor": [
+     7,
+     38.6
+    ]
+   },
+   {
+    "id": "plume",
+    "key": "enc10_plume",
+    "anchor": [
+     45,
+     44
+    ]
+   }
+  ],
+  "branch_radiation": [
+   {
+    "id": "fallout",
+    "key": "enc10_fallout_outside",
+    "anchor": [
+     44,
+     14
+    ]
+   },
+   {
+    "id": "down",
+    "key": "enc10_go_deep",
+    "anchor": [
+     26.8,
+     22
+    ]
+   },
+   {
+    "id": "safe",
+    "key": "enc10_basement_thick",
+    "anchor": [
+     16,
+     37
+    ]
+   },
+   {
+    "id": "clock",
+    "key": "enc10_stay_24h",
+    "anchor": [
+     44,
+     42
+    ]
+   }
+  ],
+  "branch_radiation_blast": [
+   {
+    "id": "flash",
+    "key": "enc10_blast_flash",
+    "anchor": [
+     42,
+     12
+    ]
+   },
+   {
+    "id": "then",
+    "key": "enc10_then_inside",
+    "anchor": [
+     15,
+     23
+    ]
+   },
+   {
+    "id": "prone",
+    "key": "enc10_lie_face_down",
+    "anchor": [
+     30,
+     31
+    ]
+   }
+  ],
+  "branch_smoke_building": [
+   {
+    "id": "smoke",
+    "key": "enc10_smoke_ceiling",
+    "anchor": [
+     30,
+     27.6
+    ]
+   },
+   {
+    "id": "crawl",
+    "key": "enc10_crawl_low",
+    "anchor": [
+     18,
+     30.6
+    ]
+   },
+   {
+    "id": "exit",
+    "key": "enc10_get_out",
+    "anchor": [
+     3,
+     31.2
+    ]
+   }
+  ],
+  "branch_smoke_wildfire": [
+   {
+    "id": "smoke",
+    "key": "enc10_smoke_outside",
+    "anchor": [
+     44,
+     8
+    ]
+   },
+   {
+    "id": "room",
+    "key": "enc10_closed_room",
+    "anchor": [
+     33,
+     24
+    ]
+   },
+   {
+    "id": "mask",
+    "key": "enc10_mask",
+    "anchor": [
+     13.6,
+     25.6
+    ]
+   },
+   {
+    "id": "filter",
+    "key": "enc10_air_filter",
+    "anchor": [
+     30.6,
+     36
+    ]
+   }
+  ],
+  "branch_heavy_gas": [
+   {
+    "id": "source",
+    "key": "enc10_source",
+    "anchor": [
+     43,
+     21
+    ]
+   },
+   {
+    "id": "safe",
+    "key": "enc10_top_room_sealed",
+    "anchor": [
+     27.2,
+     13.4
+    ]
+   },
+   {
+    "id": "up",
+    "key": "enc10_go_up",
+    "anchor": [
+     22.6,
+     24
+    ]
+   },
+   {
+    "id": "basement",
+    "key": "enc10_not_basement",
+    "anchor": [
+     19,
+     40
+    ]
+   },
+   {
+    "id": "ditch",
+    "key": "enc10_not_ditches",
+    "anchor": [
+     39.4,
+     36
+    ]
+   }
+  ],
+  "branch_heavy_gas_outdoor": [
+   {
+    "id": "house",
+    "key": "enc10_then_shelter",
+    "anchor": [
+     5,
+     6.4
+    ]
+   },
+   {
+    "id": "wind",
+    "key": "enc10_wind",
+    "anchor": [
+     38,
+     13
+    ]
+   },
+   {
+    "id": "you",
+    "key": "enc10_upwind_uphill",
+    "anchor": [
+     17,
+     17
+    ]
+   },
+   {
+    "id": "source",
+    "key": "enc10_source",
+    "anchor": [
+     45,
+     26.4
+    ]
+   },
+   {
+    "id": "ditch",
+    "key": "enc10_not_ditches",
+    "anchor": [
+     35,
+     37
+    ]
+   }
+  ],
+  "branch_unknown_chemical": [
+   {
+    "id": "source",
+    "key": "enc10_unknown_source",
+    "anchor": [
+     43,
+     21
+    ]
+   },
+   {
+    "id": "safe",
+    "key": "enc10_top_room_sealed",
+    "anchor": [
+     27.2,
+     13.4
+    ]
+   },
+   {
+    "id": "up",
+    "key": "enc10_go_up",
+    "anchor": [
+     22.6,
+     24
+    ]
+   },
+   {
+    "id": "basement",
+    "key": "enc10_not_basement",
+    "anchor": [
+     19,
+     40
+    ]
+   },
+   {
+    "id": "ditch",
+    "key": "enc10_not_ditches",
+    "anchor": [
+     39.4,
+     36
+    ]
+   }
+  ],
+  "branch_propane_addon": [
+   {
+    "id": "flame",
+    "key": "enc10_no_spark",
+    "anchor": [
+     36,
+     26
+    ]
+   }
+  ]
+ },
+ "strings_en": {
+  "enc10_source": "Source",
+  "enc10_wind": "Wind",
+  "enc10_plume": "Plume",
+  "enc10_you": "You",
+  "enc10_go_this_way": "Go this way",
+  "enc10_shelter_here": "Shelter here",
+  "enc10_calm_risk": "Risk all around",
+  "enc10_then_upwind": "Then upwind",
+  "enc10_safe": "Safe",
+  "enc10_calm_wind": "Calm wind",
+  "enc10_shelter_first": "Shelter here first",
+  "enc10_or_crosswind": "Or move crosswind, then upwind",
+  "enc10_fallout_outside": "Fallout outside",
+  "enc10_go_deep": "Go deep",
+  "enc10_basement_thick": "Thick basement",
+  "enc10_stay_24h": "Stay 24 h",
+  "enc10_blast_flash": "Flash",
+  "enc10_lie_face_down": "Lie face down",
+  "enc10_then_inside": "Then go inside",
+  "enc10_smoke_ceiling": "Smoke at ceiling",
+  "enc10_crawl_low": "Crawl low",
+  "enc10_get_out": "Get out",
+  "enc10_smoke_outside": "Smoke outside",
+  "enc10_closed_room": "Closed room",
+  "enc10_mask": "Mask (N95)",
+  "enc10_air_filter": "Air filter",
+  "enc10_top_room_sealed": "Top-floor sealed room",
+  "enc10_go_up": "Go up",
+  "enc10_not_basement": "Not basement",
+  "enc10_not_ditches": "Not ditches",
+  "enc10_upwind_uphill": "Crosswind, then upwind and uphill",
+  "enc10_then_shelter": "Then shelter",
+  "enc10_unknown_source": "Unknown chemical",
+  "enc10_no_spark": "No flames, switches or engines"
+ },
+ "header": {
+  "title": "AIRBORNE HAZARD",
+  "subtitles": {
+   "escape": "Move crosswind (sideways to the wind), then upwind",
+   "shelter": "Shelter first",
+   "calm": "Calm wind \u00b7 shelter",
+   "shelter_wind": "Shelter first",
+   "branch_radiation": "Radiation: go deep",
+   "branch_radiation_blast": "Radiation: outside",
+   "branch_smoke_building": "Smoke: building fire",
+   "branch_smoke_wildfire": "Smoke: wildfire",
+   "branch_heavy_gas": "Heavy gas: go up",
+   "branch_heavy_gas_outdoor": "Heavy gas: outside",
+   "branch_unknown_chemical": "Unknown chemical",
+   "branch_propane_addon": "Propane: no sparks"
+  },
+  "icons": [
+   "header_icon_radiation",
+   "ic_incident_chemical_leak",
+   "header_icon_flame"
+  ]
+ }
+}

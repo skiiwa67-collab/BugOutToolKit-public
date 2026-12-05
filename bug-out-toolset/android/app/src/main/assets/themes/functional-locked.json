@@ -1,0 +1,208 @@
+{
+  "you_outgoing": "#56B4E9",
+  "incoming": "#B39DFF",
+  "hazard": "#E69F00",
+  "lethal_sos": "#D55E00",
+  "route_bugout_green": "#2EB82E",
+  "route_bugout_yellow": "#F2E600",
+  "route_bugout_red": "#E03A3A",
+  "route_family": [
+    "#CC79A7",
+    "#4E79A7",
+    "#E8E8E8"
+  ],
+  "route_errand": {
+    "bank": "#A6B8C8",
+    "grocery": "#9CCB86",
+    "fuel": "#C9B38A",
+    "pharmacy": "#D9A6C8",
+    "work_school": "#B0A8D9",
+    "other": "#B8BEC6"
+  },
+  "route_shapes": {
+    "green": "solid+casing",
+    "yellow": "double 5dp x2 + travel-direction chevrons /110dp",
+    "red": "dash 8/4 + #F5F5F5 casing +3dp + X tick /150dp",
+    "badge": "G/Y/R 32dp at route start"
+  },
+  "speed_limit_sign": {
+    "fill": "#FFFFFF",
+    "text": "#000000"
+  },
+  "outline": {
+    "route": {
+      "passes": 2,
+      "order": "casing then line",
+      "casing_extra_dp_per_side": 2,
+      "casing_pick": "auto: #0E1116 or #F5F5F5, whichever contrasts more with map bg",
+      "min_contrast_vs_map_bg": 3.0
+    },
+    "label_halo": {
+      "width_dp": [
+        1.5,
+        2.0
+      ],
+      "color": "map bg",
+      "min_label_vs_halo": 4.5
+    },
+    "icon_shield_keyline": {
+      "width_dp": 1,
+      "color": "auto (same pick as route casing)"
+    },
+    "render": "flat colors only; no blur, shadow or RenderEffect; same draw count in low power",
+    "casing_dark": "#0E1116",
+    "casing_light": "#F5F5F5"
+  },
+  "route_casing": {
+    "mandatory": true,
+    "every_route": true,
+    "every_zoom": true,
+    "every_theme": true,
+    "low_power": true,
+    "width_extra_dp": 1.5,
+    "min_contrast_vs_map_bg": 3.0,
+    "color": "per-theme colors.casing (dark where the map allows; on dark maps it is lifted until it reaches 3:1)"
+  },
+  "hazard_label": {
+    "bg": "#E69F00",
+    "fg": "#000000",
+    "border": "#0A0703",
+    "border_dp": 1,
+    "note": "v1.5: hazard map labels are amber+triangle, never red (red-orange = lethal/SOS only)"
+  },
+  "route_nav_default": {
+    "color": "#FFF6C4",
+    "casing": "#0E1116",
+    "note": "v1.7: #FFF6C4 fails Helios (dE 8.1 vs its accent #F5D9A0), so the next rung #FFC0B0 (pale sanguine/red-chalk) is used there",
+    "width": {
+      "zoom_dp": {
+        "10": 2.25,
+        "13": 3.0,
+        "16": 4.0,
+        "18": 4.5
+      },
+      "rule": "solid; >= errand(contextual)+1dp and <= bug-out-0.5dp at every zoom; casing +2dp per side (2-pass)",
+      "casing_extra_dp_per_side": 2
+    },
+    "satellite": {
+      "color": "#FFF6C4",
+      "casing": "#0B0D12"
+    },
+    "dark_map_ladder": [
+      "#FFF6C4",
+      "#FFC0B0",
+      "#D8FFE2"
+    ],
+    "light_map_ladder": [
+      "#2A1E3A",
+      "#2B1A0E",
+      "#14301F"
+    ],
+    "dark_casing": "#0E1116",
+    "light_casing": "#F5F0E1",
+    "pick": "map is dark if luminance(bg)<0.18. Take the first ladder color with dE2000>=15 vs every locked color AND every theme color (colors.*), >=3:1 vs bg/bg2/road/road2/water, and >=3:1 vs casing. If none pass, use the ladder's first color and log a WARN."
+  },
+  "nav3d": {
+    "camera": {
+      "pitch_deg_by_zoom": {
+        "14": 45,
+        "15": 50,
+        "16": 55,
+        "17": 60
+      },
+      "pitch_range": [
+        45,
+        60
+      ],
+      "auto_zoom_by_speed_mph": {
+        "<35": 17,
+        "35-55": 16,
+        ">55": 15
+      },
+      "heading": "up (course over ground)",
+      "you_anchor": "YOU at 67% of map viewport height (lower third), horizontally centered; implemented via camera top padding",
+      "bearing_smoothing": {
+        "min_speed_mph": 5,
+        "deadband_deg": 3,
+        "low_pass_tau_s": 0.6,
+        "max_rate_deg_s": 90,
+        "hold_below_min_speed": true
+      },
+      "transition_ms": 600,
+      "easing": "FastOutSlowIn"
+    },
+    "auto": {
+      "on": "speed >= 15 mph sustained 5 s AND mode != foot",
+      "off": "speed < 8 mph sustained 10 s, OR mode == foot, OR stopped (0 mph) 10 s",
+      "hysteresis_mph": [
+        8,
+        15
+      ],
+      "manual_override": "toggle tap pins 2D or 3D until trip ends (End, arrival, or route cancelled); auto resumes next trip",
+      "low_power": "3D allowed; buildings flat, no fog gradient (solid fog band)"
+    },
+    "toggle": {
+      "visual_dp": 56,
+      "hit_dp": 64,
+      "label_sp": 14,
+      "labels": [
+        "2D",
+        "3D"
+      ],
+      "compass": "needle ring around label, rotates to point north; red-orange NOT used: needle north = theme ink, south = ink2",
+      "placement": "right control column, TOP slot (above layers, +, -, recenter); 8 dp gaps; column bottom 16 dp above sheet peek top; speed card 120x80 dp stays bottom-left 16 dp/16 dp; HALF/FULL sheet: only toggle+recenter remain, docked 16 dp above sheet"
+    },
+    "route_width_dp": {
+      "rule": "perspective scale = near_depth/depth, clamped to [far, near]",
+      "route_nav": {
+        "near": 6.0,
+        "far": 2.0,
+        "casing_per_side_near": 2.0,
+        "casing_per_side_far_min": 1.5
+      },
+      "bugout": {
+        "near": 6.5,
+        "far": 2.5,
+        "casing_per_side_near": 2.0,
+        "casing_per_side_far_min": 1.5
+      },
+      "family": {
+        "near": 5.0,
+        "far": 1.75
+      },
+      "errand": {
+        "near": 3.5,
+        "far": 1.25
+      },
+      "draw_order": "unchanged: errand < family < route_nav < bug-out < labels/shields < YOU"
+    },
+    "labels": {
+      "billboard": true,
+      "upright": true,
+      "min_sp": 14,
+      "halo": "unchanged (map_label + 2dp halo)",
+      "shields": "unchanged route_shield tokens",
+      "density": {
+        "near_band": "bottom 55% of map viewport: street names + shields, collision cell 96 dp",
+        "mid_band": "next 25%: shields + major road names only, cell 160 dp",
+        "far_band": "top 20% below horizon + fog: no labels"
+      }
+    },
+    "horizon": {
+      "horizon_y": "banner bottom + 40 dp (about 30% of map viewport on Moto G); sky fills from viewport top (behind banner) to horizon",
+      "horizon_pct_of_viewport": 30,
+      "sky_band_min_dp": 40,
+      "fog_depth_pct_of_ground": 15,
+      "labels_in_fog": false
+    },
+    "buildings": {
+      "default": "flat footprints (no extrusion)",
+      "optional_extrusion": "z>=16, GPU tier high, NOT low-power: max 12 m, flat colors, single top+side tone, no lighting/shadow",
+      "cost": "flat = 1 fill layer; extrusion = 1 fill-extrusion layer; both 0 extra outline passes"
+    },
+    "cost_note": "3D adds 0 outline passes: casing/line/halo counts are the same as 2D. Sky = 1 gradient quad, fog = 1 quad. No blur/RenderEffect."
+  },
+  "nav3d_style_default": {
+    "rule": "theme without nav3d_style: sky_top = bg darkened 25% on dark maps / lightened 6%+cooled on light maps; sky_bottom = fog = bg; building_fill = mix(bg,road2,0.35); building_edge = road2"
+  }
+}

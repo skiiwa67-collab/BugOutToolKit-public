@@ -1,0 +1,8 @@
+﻿Questions
+
+    • Radio web using handsets only. (Maximum range of ALL radios and the ability to integrate the one getting the best signal into the transmission of data.)
+
+    • Emergency battery mode. (special mode in which the phone turns off ALL unnecessary parts of the phone including a way to draw every other line on the screen and give complete control of the radios(Blue tooth, WiFI, 4G, 3G, and Regular Cellular) over to the end User.
+
+    • 
+

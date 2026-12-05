@@ -1,0 +1,229 @@
+{
+ "$schema": "theme-template.json",
+ "id": "helios",
+ "name": "Helios's theme",
+ "creator": "Helios",
+ "source": "Helios signature: solar gold accent on deep blue-black (sun over night sky); legibility-first, built on Da Vinci codex-style v1.4 template",
+ "functional": "$ref:functional-locked.json",
+ "colors": {
+  "bg": "#10131A",
+  "bg2": "#161A22",
+  "panel": "#1A1E27",
+  "ink": "#F4EEDF",
+  "ink2": "#C9C2B2",
+  "rule": "#5C5340",
+  "road": "#252933",
+  "road2": "#373C48",
+  "water": "#1B2A36",
+  "banner": "#232836",
+  "bannertxt": "#FFF6E0",
+  "casing": "#F5F5F5",
+  "shield": "#EFE6CF",
+  "accent": "#F5D9A0",
+  "motorway": "#6459FB",
+  "trunk": "#8C6700",
+  "hwy_casing": "#10131A",
+  "street_casing": "#10131A"
+ },
+ "shield_text": "#14110A",
+ "map_label": "#F4EEDF",
+ "speed_limit_sign": {
+  "style": "US_R2-1_rectangular",
+  "fill": "#FFFFFF",
+  "border": "#000000",
+  "text": "#000000",
+  "legend": "SPEED LIMIT",
+  "red_ring": false
+ },
+ "type": {
+  "header": "Atkinson Hyperlegible Bold",
+  "body": "Atkinson Hyperlegible",
+  "body_min_sp": 14,
+  "road_label_sp": 14,
+  "speed_numeral_sp": 38
+ },
+ "tap_dp": {
+  "min": 48,
+  "critical": 64
+ },
+ "ornament": {
+  "textures": false,
+  "contours": false,
+  "over_map_data": false
+ },
+ "low_power": {
+  "flat": true,
+  "textures": false,
+  "sfumato": false,
+  "variant": "Helios Eclipse (low-power)",
+  "variant_colors": {
+   "bg": "#000000",
+   "bg2": "#07080B",
+   "panel": "#0B0D12",
+   "ink": "#E6DFCF",
+   "ink2": "#B4AD9E",
+   "rule": "#4A4334",
+   "road": "#22262F",
+   "road2": "#323743",
+   "water": "#0F1A22",
+   "banner": "#14171F",
+   "bannertxt": "#F4EEDF",
+   "casing": "#F5F5F5",
+   "shield": "#E6DFCF",
+   "accent": "#E8CD94"
+  },
+  "route_fx_motion": "slow 10 s period (0.1 Hz), never static"
+ },
+ "hazard_encoding": {
+  "triangle": true,
+  "border_dp": 3,
+  "text_label": true,
+  "mandatory": true
+ },
+ "nav_labels": {
+  "sp": 14,
+  "abbreviations": false
+ },
+ "theme_name_display": {
+  "picker": true,
+  "toast_ms": 2000,
+  "map_banner": false
+ },
+ "functional_exceptions": [],
+ "accent_note": "Accent is a pale solar gold used for headers/ornament only, never for warnings. Hazard stays locked #E69F00 with triangle + 3dp border + text label so it is never read as accent.",
+ "satellite_best_guess": {
+  "status": "PROVISIONAL",
+  "note": "Best guess per Chris 2026-10-21; template has no satellite slots. To be replaced by outline/color logic later. Satellite imagery is mid-tone and varied, so dark casing + light/bright core reads on both light and dark ground.",
+  "route_casing": "#0B0D12",
+  "route_casing_extra_width_dp": 4,
+  "route_core": "locked functional route colors (unchanged)",
+  "label_text": "#FFFFFF",
+  "label_halo": "#0B0D12",
+  "label_halo_width_dp": 3,
+  "label_scrim": {
+   "enabled_default": false,
+   "color": "#0B0D12",
+   "opacity": 0.45,
+   "corner_dp": 4
+  },
+  "shield_casing": "#0B0D12",
+  "marker_casing": "#0B0D12"
+ },
+ "chips": {
+  "chip_bg": "#1E212A",
+  "chip_fg": "#FFFFFF",
+  "chip_border": "#CACDD3",
+  "chip_icon": "#FFFFFF"
+ },
+ "eta_fg": "#7FD8A0",
+ "route_nav": {
+  "color": "#4FE3D0",
+  "casing": "#0B0D12",
+  "name": "Helios aurora teal",
+  "style": "solid",
+  "width": {
+   "zoom_dp": {
+    "10": 2.25,
+    "13": 3.0,
+    "16": 4.0,
+    "18": 4.5
+   },
+   "rule": "solid; >= errand(contextual)+1dp and <= bug-out-0.5dp at every zoom; casing +2dp per side (2-pass)"
+  },
+  "satellite": {
+   "status": "PROVISIONAL",
+   "color": "#4FE3D0",
+   "casing": "#0B0D12",
+   "casing_extra_width_dp": 4,
+   "note": "Matches satellite_best_guess route_casing; to be replaced by outline/color logic later"
+  },
+  "note": "Everyday trip route. Teal sits between bug-out green and YOU cyan with dE2000 >= 18 from every locked route/marker color; never gold (gold is accent only, never warnings)."
+ },
+ "route_shield": {
+  "interstate": {
+   "bg": "#003F87",
+   "fg": "#FFFFFF",
+   "border": "#FFFFFF",
+   "top_band": "#AF1E2D",
+   "keyline": "#0B0D12"
+  },
+  "us_state": {
+   "bg": "#FFFFFF",
+   "fg": "#000000",
+   "border": "#000000",
+   "keyline": "#0B0D12"
+  },
+  "keyline": "#0B0D12",
+  "keyline_dp": 1,
+  "note": "MUTCD colors; interstate white border + US/state white face carry the edge on #10131A; #0B0D12 1dp outer keyline"
+ },
+ "route_fx": {
+  "schema": "route_fx v1.8 (route-fx-v1.3.1)",
+  "charger_fx": {
+   "core": "#728D9D",
+   "glow": "#C20CF7",
+   "spark": "#159D7B",
+   "pulse_hz": 0.5,
+   "static_frame": "dash phase 0: core solid, glow 1dp each side, 1 spark at 40% of visible route",
+   "v3b_note": "v3-b-4: Helios final pick. Core #728D9D, glow #C20CF7. Passes his note-set CVD-min floors (normal/deut/prot >=15; YOU 15.1, route_nav 19.4), police #0072B2 15.7, T5c interstate #6459FB 15.2 / highway #8C6700, casing #0B0D12 5.56:1. WATCH: only 1.38:1 luminance vs interstate, so on an interstate the casing #0B0D12 carries the edge. Fallback if hard to read on the phone: #87879E (police 14.1, documented exception, needs Saxon gate). See davinci-btk-theme-pass-v3-b-4.md."
+  },
+  "fuel_fx": {
+   "core": "#907860",
+   "flow": "#9F726F",
+   "pulse_hz": 0.5,
+   "static_frame": "flow dashes 10/8 dp frozen at phase 0, chevrons point to destination"
+  },
+  "truckstop_icons": {
+   "sleep": {
+    "fg": "#FFFFFF",
+    "bg": "#1E212A"
+   },
+   "fuel": {
+    "fg": "#FFFFFF",
+    "bg": "#1E212A"
+   },
+   "food": {
+    "fg": "#FFFFFF",
+    "bg": "#1E212A"
+   },
+   "restroom": {
+    "fg": "#FFFFFF",
+    "bg": "#1E212A"
+   },
+   "pulse_color": "#58846B"
+  },
+  "amplitude": {
+   "opacity_min": 0.6,
+   "opacity_max": 1.0,
+   "peak_scale_max": 1.3,
+   "ease": "sine",
+   "width_pulse": false
+  },
+  "timing": {
+   "pulse_hz_default": 0.5,
+   "pulse_hz_max_moving": 1.0,
+   "pulse_hz_hard_ceiling": 3.0,
+   "low_power_hz": 0.1,
+   "low_power_period_s": 10,
+   "low_power_motion": "slowed (never static)"
+  },
+  "flash": {
+   "red_flash": false,
+   "large_area_flash": false
+  },
+  "still_only": [
+   "OS remove-animations",
+   "screenshot mode",
+   "fx3d_kill"
+  ],
+  "note": "Helios-specific fx; dE2000 CVD-min (normal/deut/prot) >=15 vs route_nav #4FE3D0, bug-out G/Y/R, YOU, amber hazard, red-orange. Fx ride on satellite casing #0B0D12 (same colors)."
+ },
+ "over_limit_cue": {
+  "fg": "#F4EEDF",
+  "text": "\u25b2 OVER",
+  "glyph": "triangle_up",
+  "border_color": "#F4EEDF",
+  "border_dp": 3,
+  "note": "Over-limit carried by shape+text+ink outline, not amber, so it never reads as a hazard or fuel fx"
+ }
+}

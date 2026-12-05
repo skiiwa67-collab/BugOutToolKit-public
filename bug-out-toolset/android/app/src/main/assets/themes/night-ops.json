@@ -1,0 +1,188 @@
+{
+ "$schema": "../../theme-template/theme-template.json",
+ "id": "stock_night_ops",
+ "name": "Night Ops",
+ "creator": "BugOutToolKit",
+ "source": "dim amber on black for dark-adapted eyes",
+ "functional": "$ref:functional-locked.json",
+ "colors": {
+  "bg": "#000000",
+  "bg2": "#000000",
+  "panel": "#0D0904",
+  "ink": "#B5762A",
+  "ink2": "#A8702C",
+  "rule": "#4A3012",
+  "road": "#22170A",
+  "road2": "#2E1F0E",
+  "water": "#0E0E10",
+  "banner": "#140D05",
+  "bannertxt": "#C07E2E",
+  "casing": "#0A0703",
+  "shield": "#B5762A",
+  "accent": "#C07E2E",
+  "motorway": "#E2C3B9",
+  "trunk": "#FC7E63",
+  "hwy_casing": "#0A0703"
+ },
+ "shield_text": "#000000",
+ "map_label": "#B5762A",
+ "speed_limit_sign": {
+  "fill": "#0D0904",
+  "text": "#B5762A"
+ },
+ "type": {
+  "header": "Roboto",
+  "body": "Roboto",
+  "body_min_sp": 14,
+  "road_label_sp": 14,
+  "speed_numeral_sp": 38
+ },
+ "tap_dp": {
+  "min": 48,
+  "critical": 64
+ },
+ "ornament": {
+  "textures": false,
+  "contours": false,
+  "over_map_data": false
+ },
+ "low_power": {
+  "flat": true,
+  "textures": false,
+  "sfumato": false
+ },
+ "hazard_encoding": {
+  "triangle": true,
+  "border_dp": 3,
+  "text_label": true,
+  "mandatory": true
+ },
+ "nav_labels": {
+  "sp": 14,
+  "abbreviations": false
+ },
+ "theme_name_display": {
+  "picker": true,
+  "toast_ms": 2000,
+  "map_banner": false
+ },
+ "functional_exceptions": [
+  {
+   "item": "hazard amber #E69F00",
+   "exception": "UI ink is also amber-family (#B5762A), so hue alone no longer means hazard. MANDATORY (gate-checked via hazard_encoding): triangle icon + 3dp border + text label on every hazard; hex unchanged."
+  },
+  {
+   "item": "speed_limit_sign",
+   "exception": "v1.4 DARK-FACE sign: #0D0904 face with #B5762A border/legend, so the over-limit number #E69F00 (+3dp border + triangle) separates from it (dE2000 63 vs face, 15.5 vs legend). White sign would kill night vision. Shape/layout unchanged."
+  },
+  {
+   "item": "outline_casing",
+   "name": "NIGHT-OPS-DARK-SEPARATOR",
+   "casing": "#0A0703",
+   "exception": "v1.4: route casing and icon/shield/YOU keylines are a near-black SEPARATOR #0A0703 (emits no light), never #F5F5F5. Night Ops roads darkened to #22170A/#2E1F0E so every route line clears >=3:1 against all map colors and >=3:1 against its casing. Replaces v1.3 umber #B07324, which on device barely separated the yellow route from the brown roads (line vs casing 1.78:1)."
+  },
+  {
+   "item": "YOU cyan, routes, SOS",
+   "exception": "v1.8: YOU is DIMMED in Night Ops (#366984 dot, #4081A4 label text, #366984 label border); routes and SOS hex stay locked."
+  },
+  {
+   "item": "YOU label",
+   "exception": "NIGHT-OPS-YOU-LABEL-INVERTED: cyan text+1dp border on dark face instead of a full cyan block, to protect night vision; YOU cyan hue unchanged"
+  },
+  {
+   "item": "interstate/highway fills",
+   "name": "NIGHT-OPS-V3-ROADS",
+   "exception": "v3: motorway #E2C3B9 (pale rose-straw, lum 0.58, under the as-built #E4C6A3 dim cap; #E4C6A3 itself sat dE 6.8 from errand-fuel #C9B38A) and a new red-amber trunk fill #FC7E63 (LCh h39, B<G) emitted directly; streets AND arterials (secondary/tertiary) render the NightRoads local fill #A87231 (arterials keep their wider line), so the only pale line is the interstate and the as-built #E4C6A3 major fill is retired. Highway:street is 1.62:1 and interstate:street 2.49:1, below the day-theme 2.5/3 floors: >=3:1 vs both black base and #A87231 street needs lum >=0.77, above the dim cap (#E4C6A3, lum 0.595). Separation is carried by dE2000 >=20 (I-H 20.6, I-S 28.5, H-S 23.3), width, and the #0A0703 separator casing on every road (>=4.8:1 vs every road fill: 4.90 street #A87231, 7.95 highway, 12.2 interstate; v3-b single number). Labels #121212 on a 90% fill halo stay >=4.5:1."
+  }
+ ],
+ "chips": {
+  "chip_bg": "#0D0904",
+  "chip_fg": "#B5762A",
+  "chip_border": "#B5762A",
+  "chip_icon": "#B5762A"
+ },
+ "eta_fg": "#B5762A",
+ "over_limit_fg": "#E69F00",
+ "outline_exception": {
+  "name": "NIGHT-OPS-DARK-SEPARATOR",
+  "mode": "separator",
+  "casing": "#0A0703"
+ },
+ "satellite_best_guess": {
+  "status": "PROVISIONAL",
+  "note": "Best guess per Chris 2026-10-21 (SATELLITE-BEST-GUESS-RULE.md). Satellite view not live; replaced later by outline/color logic. Do not tune further.",
+  "route_casing": "#0B0D12",
+  "route_casing_extra_width_dp": 4,
+  "route_core": "locked functional route colors (unchanged)",
+  "label_text": "#FFFFFF",
+  "label_halo": "#0B0D12",
+  "label_halo_width_dp": 3,
+  "label_scrim": {
+   "enabled_default": false,
+   "color": "#0B0D12",
+   "opacity": 0.45,
+   "corner_dp": 4
+  },
+  "shield_casing": "#0B0D12",
+  "marker_casing": "#0B0D12",
+  "preview_rule": "any satellite mock uses a synthetic texture labeled 'synthetic, not real imagery'"
+ },
+ "you_label": {
+  "bg": "#0D0904",
+  "fg": "#4081A4",
+  "border": "#366984",
+  "border_dp": 1
+ },
+ "map_pin": {
+  "fill": "#B5762A",
+  "keyline": "#0A0703"
+ },
+ "route_nav": {
+  "color": "#6FA0FF",
+  "casing": "#0A0703",
+  "rim": "#D9B98C",
+  "name": "bright blue, NIGHT_TAN rim (v1-c bdd237b9: #56B4E9 withdrawn, YOU family; panels stay dim)",
+  "style": "solid",
+  "width": {
+   "zoom_dp": {
+    "10": 4,
+    "13": 5,
+    "16": 6,
+    "18": 7
+   },
+   "rule": "vc117 (Da Vinci dbb16467): solid core; inner ring (casing) +2dp per side; outer rim +1dp per side beyond the ring; width = min(core + selected 1 + 3D 1, 8); no glow in 3D",
+   "casing_extra_dp_per_side": 2,
+   "rim_extra_dp_per_side": 1
+  },
+  "satellite": {
+   "color": "#FFF6C4",
+   "casing": "#0B0D12"
+  },
+  "z_order": "above errand+family, below bug-out"
+ },
+ "route_shield": {
+  "style": "themed",
+  "interstate": {
+   "bg": "#0D0904",
+   "fg": "#B5762A",
+   "border": "#B5762A",
+   "border_dp": 1.5
+  },
+  "us_state": {
+   "bg": "#0D0904",
+   "fg": "#B5762A",
+   "border": "#B5762A",
+   "border_dp": 1.5
+  },
+  "note": "keeps the MUTCD shield SHAPE, recolors it dim; replaces #002043/#570F17 (1.3:1 on black in 0.6.62)"
+ },
+ "status_warn_fg": "#E69F00",
+ "you_dot_night_ops": {
+  "fill": "#366984",
+  "ring": "#B5762A",
+  "ring_dp": 3,
+  "outer_ring": "#366984",
+  "halo": "#0A0703",
+  "note": "codex v1.8: matches nav-3d night-ops-v1.1 + travel-history v1.2.2a; no full YOU cyan in Night Ops"
+ }
+}

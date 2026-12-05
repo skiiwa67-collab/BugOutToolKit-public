@@ -1,0 +1,10 @@
+﻿MODULES
+
+
+Objectives of this paper,
+To outline each, induvidual asspect of the project needed for the implementation of the Full Idea.
+
+Connectivity-
+Look/Astetics-
+Implementation into Current and Future Hardware and software-
+

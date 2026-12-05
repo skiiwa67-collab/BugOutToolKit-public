@@ -1,0 +1,5 @@
+﻿ArcGIS
+The Role Of esri's Data
+ArcGIS data could be used to build the preliminary data in figuring out whats gonna break and by how much giving a Magnitude of said disaster. 
+
+	The best part of this is the possibility of building up our data once a disaster happens and being able to sell it back to esri, and any number of buyers looking for the type of data we would be collecting. 

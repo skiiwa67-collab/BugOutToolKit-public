@@ -1,0 +1,37 @@
+[
+{"id":"D60","title":"Attack: 6 h quiet -> PROMPTING; unanswered 24 h+ -> still shown (never silently expires)","steps":[
+ {"tH":0,"attack":"start","expect":{"attackState":"ACTIVE"}},
+ {"tH":5.9,"attack":"tick","expect":{"attackState":"ACTIVE"}},
+ {"tH":6,"attack":"tick","expect":{"attackState":"PROMPTING","attackVisible":true}},
+ {"tH":30,"attack":"tick","expect":{"attackVisible":true}},
+ {"tH":1000,"attack":"tick","expect":{"attackVisible":true}}]},
+{"id":"D60-reprompt","title":"Attack: unanswered prompt is re-asked every 6 h (spec)",
+ "steps":[{"tH":0,"attack":"start"},{"tH":6,"attack":"tick"},{"tH":12,"attack":"tick"},{"tH":18,"attack":"tick"},{"tH":30,"attack":"tick","expect":{"attackPromptsAtLeast":4}}]},
+{"id":"D60-answer","title":"Attack: 'still active' re-arms 6 h; 'later' snoozes 2 h; neither ends it","steps":[
+ {"tH":0,"attack":"start"},{"tH":6,"attack":"tick","expect":{"attackState":"PROMPTING"}},
+ {"tH":6.1,"attack":"stillActive","expect":{"attackState":"ACTIVE"}},
+ {"tH":12,"attack":"tick","expect":{"attackState":"ACTIVE"}},
+ {"tH":12.1,"attack":"tick","expect":{"attackState":"PROMPTING"}},
+ {"tH":12.2,"attack":"later","expect":{"attackState":"ACTIVE","attackVisible":true}},
+ {"tH":14.2,"attack":"tick","expect":{"attackState":"PROMPTING","attackVisible":true}}]},
+{"id":"D61","title":"Attack: L5 (National Guard) all-clear -> ENDED_ALLCLEAR, logged","steps":[
+ {"tH":0,"attack":"start"},{"tH":1,"attack":"allClear:NATIONAL_GUARD","expect":{"attackState":"ENDED_ALLCLEAR","attackVisible":false,"attackHistoryContains":"all-clear NATIONAL_GUARD"}},
+ {"tH":2,"attack":"evidence","expect":{"attackState":"ENDED_ALLCLEAR"}}]},
+{"id":"D62","title":"Attack: dismiss -> hidden, in history; new report -> ACTIVE 'back: new reports'","steps":[
+ {"tH":0,"attack":"start"},{"tH":1,"attack":"dismiss","expect":{"attackVisible":false,"attackHistoryContains":"user dismissed"}},
+ {"tH":2,"attack":"evidence","expect":{"attackState":"ACTIVE","attackHistoryContains":"back: new reports"}}]},
+{"id":"D63","title":"Attack: L3 (State) all-clear -> not ended, early prompt","steps":[
+ {"tH":0,"attack":"start"},{"tH":1,"attack":"allClear:STATE","expect":{"attackState":"PROMPTING","attackVisible":true}}]},
+{"id":"D63-local","title":"Attack: Local all-clear -> not ended","steps":[
+ {"tH":0,"attack":"start"},{"tH":1,"attack":"allClear:LOCAL","expect":{"attackVisible":true}}]},
+{"id":"D64","title":"Attack, GRID_DOWN: first prompt at 12 h, not 6 h","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[
+ {"tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"attack":"start","expect":{"mode":"GRID_DOWN"}},
+ {"tH":6.5,"attack":"tick","expect":{"attackState":"ACTIVE"}},
+ {"tH":12.3,"attack":"tick","expect":{"attackState":"PROMPTING"}}]},
+{"id":"D57","title":"Unknown cause: both paths, more protective first","steps":[
+ {"tMin":0,"expect":{"paths":{"protectiveness":{"weather":0.4,"cyber":0.9},"first":"cyber"}}}]},
+{"id":"D65","title":"Cyber: 2 unrelated systems down -> WATCH","steps":[{"tMin":0,"expect":{"cyber":{"down":["CELL","FUEL"],"level":"WATCH"}}}]},
+{"id":"D66","title":"Cyber: 3 systems down -> WARNING","steps":[{"tMin":0,"expect":{"cyber":{"down":["CELL","FUEL","GAS"],"level":"WARNING"}}}]},
+{"id":"D66-combo","title":"Cyber: water + power at 2 -> WARNING (Chris Q68)","steps":[{"tMin":0,"expect":{"cyber":{"down":["WATER","POWER"],"level":"WARNING"}}}]},
+{"id":"D66-one","title":"Cyber: 1 system down -> NONE","steps":[{"tMin":0,"expect":{"cyber":{"down":["POWER"],"level":"NONE"}}}]}
+]

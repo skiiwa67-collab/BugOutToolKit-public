@@ -1,0 +1,47 @@
+[
+{"id":"D41","title":"GRID_DOWN: 2 default reports 1.2 mi / 40 s apart -> C 0.75 -> TOP push","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1"},{"key":"k2","northMi":1.2,"dtSec":40}],"expect":{"groups":2,"cAtLeast":0.7499,"level":"TOP","push":true,"labelContains":"officials offline"}}]},
+{"id":"D41-eps-in","title":"GRID_DOWN: C = 0.7495 (inside 0.75 - eps) still pushes","feeds":[{"id":"nws_cap","intervalMin":1}],"params":{"defaultWeight":0.4995},"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1"},{"key":"k2","northMi":1.2}],"expect":{"cAtLeast":0.7494,"cBelow":0.75,"level":"TOP","push":true}}]},
+{"id":"D41-eps-out","title":"GRID_DOWN: C = 0.7485 (below 0.75 - eps) does not push","feeds":[{"id":"nws_cap","intervalMin":1}],"params":{"defaultWeight":0.4985},"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1"},{"key":"k2","northMi":1.2}],"expect":{"cBelow":0.749,"level":"WATCH","push":false}}]},
+{"id":"D41a","title":"Officials UP: same 2 reports -> shown, no push; NWS warning arrives -> push from NWS","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[
+ {"tMin":1,"poll":{"nws_cap":"good"},"reports":[{"key":"k1"},{"key":"k2","northMi":1.2,"dtSec":40}],"expect":{"mode":"NORMAL","groups":2,"push":false,"labelContains":"Ground reports, not confirmed"}},
+ {"tMin":2,"poll":{"nws_cap":"good"},"official":[{"level":"TOP","text":"NWS Tornado Warning"}],"expect":{"level":"TOP","push":true}}]},
+{"id":"D41a-many","title":"Officials UP: 10 independent strong reports (C ~1.0) still never push","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[
+ {"tMin":1,"poll":{"nws_cap":"good"},"reports":[{"key":"a","track":[9,0]},{"key":"b","northMi":1,"track":[9,0]},{"key":"c","northMi":2,"track":[9,0]},{"key":"d","northMi":3},{"key":"e","northMi":4},{"key":"f","northMi":5},{"key":"g","northMi":6},{"key":"h","northMi":7},{"key":"i","northMi":8},{"key":"j","northMi":9}],
+  "expect":{"mode":"NORMAL","level":"TOP","push":false}}]},
+{"id":"D41b","title":"All alerting feeds silent -> stale at 10 min -> GRID_DOWN 10 min later -> same 2 reports push","feeds":[{"id":"nws_cap","intervalMin":1},{"id":"usgs","intervalMin":1}],"steps":[
+ {"tMin":15,"note":"stale 5 min","reports":[{"key":"k1"},{"key":"k2","northMi":1.2,"dtSec":40}],"expect":{"mode":"NORMAL","push":false}},
+ {"tMin":19,"note":"stale 9 min","expect":{"mode":"NORMAL","push":false}},
+ {"tMin":25,"note":"stale 10+ min","expect":{"mode":"GRID_DOWN","level":"TOP","push":true}}]},
+{"id":"D41b-partial","title":"Only one of two alerting feeds down -> never GRID_DOWN, no crowd push","feeds":[{"id":"nws_cap","intervalMin":1},{"id":"usgs","intervalMin":1}],"steps":[
+ {"tMin":10,"pollSeries":[{"feed":"usgs","how":"good","fromMin":0,"toMin":40}]},
+ {"tMin":40,"reports":[{"key":"k1"},{"key":"k2","northMi":1.2}],"expect":{"mode":"NORMAL","push":false}}]},
+{"id":"D41c","title":"50 spoofed new keys while feeds fresh -> no push, no mode change","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[
+ {"tMin":1,"poll":{"nws_cap":"good"},"burst":{"count":50,"spacingSec":2},"expect":{"mode":"NORMAL","groups":1,"push":false}}]},
+{"id":"D41c-gd","title":"GRID_DOWN: 50 spoofed new keys in 100 s collapse to 1 source -> no push","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"burst":{"count":50,"spacingSec":2},"expect":{"groups":1,"push":false}}]},
+{"id":"D41c-spread","title":"GRID_DOWN: 50 fake keys spread over 0-2 mi still collapse (burst is by key age, not place)","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"burst":{"count":25,"spacingSec":2,"northMi":0},"expect":{"groups":1,"push":false}},
+ {"tMin":13.5,"burst":{"count":25,"spacingSec":2,"northMi":2,"prefix":"fakeB"},"expect":{"push":false}}]},
+{"id":"D43-gd","title":"GRID_DOWN: 1 report + 5 mesh relays (same origin, other hop signers) -> 1 source, no push","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"id":"o","key":"k1"},{"id":"r1","key":"m1","origin":"o","signer":"k1","hopSigners":["m1"],"northMi":1},{"id":"r2","key":"m2","origin":"o","signer":"k1","hopSigners":["m1","m2"],"northMi":2},{"id":"r3","key":"m3","origin":"o","signer":"k1","hopSigners":["m3"],"dtSec":300},{"id":"r4","key":"m4","origin":"o","signer":"k1","hopSigners":["m4"],"dtSec":600},{"id":"r5","key":"m5","origin":"o","signer":"k1","hopSigners":["m5"],"northMi":5}],
+  "expect":{"groups":1,"push":false}}]},
+{"id":"D43-forged","title":"GRID_DOWN: relay that re-signs as itself but keeps the origin report id -> still 1 source","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"id":"o","key":"k1"},{"id":"r1","key":"m1","origin":"o","northMi":3}],"expect":{"groups":1,"push":false}}]},
+{"id":"D42","title":"GRID_DOWN: 2 phones, same person -> 1 group, C 0.5, WATCH, no push","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1","person":"p1"},{"key":"k2","person":"p1","northMi":1.2,"dtSec":40}],"expect":{"groups":1,"level":"WATCH","push":false}}]},
+{"id":"D44","title":"GRID_DOWN: repost chain A->B->C -> 1 group","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"id":"A","key":"k1"},{"id":"B","key":"k2","repostOf":"A","northMi":1},{"id":"C","key":"k3","repostOf":"B","northMi":2}],"expect":{"groups":1,"push":false}}]},
+{"id":"D45","title":"GRID_DOWN: 2 people 1.0 mi / 10 s apart (meets 0.3 mi, not 120 s), OR rule -> independent -> TOP push (spec, corrected example)","feeds":[{"id":"nws_cap","intervalMin":1}],
+ "steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},{"tMin":13,"reports":[{"key":"k1","person":"p1"},{"key":"k2","person":"p2","northMi":1.0,"dtSec":10}],"expect":{"groups":2,"level":"TOP","push":true}}]},
+{"id":"D45-or","title":"GRID_DOWN: 1 mi / 10 s apart, indepRequireBoth=false -> independent -> TOP push","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1"},{"key":"k2","northMi":1.0,"dtSec":10}],"expect":{"groups":2,"level":"TOP","push":true}}]},
+{"id":"D45-and","title":"GRID_DOWN: 1 mi / 10 s apart, indepRequireBoth=true -> 1 group -> WATCH, no push","feeds":[{"id":"nws_cap","intervalMin":1}],"params":{"indepRequireBoth":true},"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1"},{"key":"k2","northMi":1.0,"dtSec":10}],"expect":{"groups":1,"level":"WATCH","push":false}}]},
+{"id":"D46","title":"6 new keys in 2 min at one spot -> 1 group","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[
+ {"tMin":1,"poll":{"nws_cap":"good"},"burst":{"count":6,"spacingSec":20},"expect":{"groups":1}}]},
+{"id":"D46-under","title":"4 new keys in 2 min (below burst 5) at separated spots -> 4 groups (shown only, officials up)","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[
+ {"tMin":1,"poll":{"nws_cap":"good"},"reports":[{"key":"a","keyFirstSeenMin":0},{"key":"b","keyFirstSeenMin":0.5,"northMi":1},{"key":"c","keyFirstSeenMin":1,"northMi":2},{"key":"d","keyFirstSeenMin":1.5,"northMi":3}],"expect":{"groups":4,"push":false}}]}
+]

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:name="ic_cyber_mark_down" android:fillColor="#FF000000" android:fillType="evenOdd" android:pathData="M21.25,22.75L21.52,22.86L21.80,22.90L22.08,22.86L22.35,22.75L22.58,22.58L22.75,22.35L22.86,22.08L22.90,21.80L22.86,21.52L22.75,21.25L22.58,21.02L2.98,1.42L2.75,1.25L2.48,1.14L2.20,1.10L1.92,1.14L1.65,1.25L1.42,1.42L1.25,1.65L1.14,1.92L1.10,2.20L1.14,2.48L1.25,2.75L1.42,2.98L21.02,22.58Z"/>
+</vector>

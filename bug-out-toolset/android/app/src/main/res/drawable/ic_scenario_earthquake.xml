@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:name="earthquake" android:fillColor="#FF000000" android:fillType="evenOdd" android:pathData="M10.09,14.60L1.00,14.60L1.00,22.80L9.80,22.80L11.40,19.60L9.80,17.60L11.40,14.60L10.78,14.60L13.02,5.65L15.51,15.22L18.11,6.97L18.92,9.00L23.00,9.00L23.26,8.97L23.40,8.91L23.40,7.09L23.26,7.03L23.00,7.00L20.28,7.00L17.89,1.03L15.69,7.98L13.77,0.60L12.22,0.60L10.35,8.10L8.25,0.60L7.12,0.60L4.34,7.00L1.00,7.00L0.74,7.03L0.60,7.09L0.60,8.91L0.74,8.97L1.00,9.00L5.66,9.00L7.40,4.98ZM15.60,21.80L15.10,22.80L23.00,22.80L23.00,16.80L15.40,16.80L14.00,19.80Z"/>
+</vector>

@@ -1,0 +1,6 @@
+data/
+*.exe
+btk-relay
+relay.json
+*.key
+*.pem

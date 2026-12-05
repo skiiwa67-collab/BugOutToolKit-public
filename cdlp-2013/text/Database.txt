@@ -1,0 +1,10 @@
+﻿Server NFO
+
+    • Bridge Data
+    • Random # Generator
+    • RSS Feed intergration for realtime database updates?
+
+
+	Random # damage generator should pull Bridge typed from Bridge type/integrity and generate a number used to simulate the data which is then fed into the routing algorithm to generate the route.
+
+	How to create a random # generator to fake bridge data. This will later be replaced with Huzus info and the algorithms created to generate routes.

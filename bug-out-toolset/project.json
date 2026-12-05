@@ -1,0 +1,78 @@
+{
+  "name": "Bug-Out Toolset",
+  "owner": "Chris Olsen",
+  "created": "2026-10-13",
+  "status": "build sprint started 2026-10-13",
+  "duration": "2 weeks heads-down",
+  "not_an_app": true,
+  "files": {
+    "brief": "/workspace/projects/bug-out-toolset/PROJECT.md",
+    "note_photo": "/workspace/projects/bug-out-toolset/handwritten-note.png",
+    "cdlp_odt": "cdlp-2013/",
+    "cdlp_text": "cdlp-2013/text/",
+    "diagrams": [
+      "First phase.jpg",
+      "NDMD.png"
+    ]
+  },
+  "features": [
+    "911 trigger auto-activation",
+    "offline propagation",
+    "offline map, multi-path ingress/egress",
+    "cache/passable/impassable markers",
+    "built-in multi-mode comms",
+    "inventory",
+    "plant ID with poison flag",
+    "USB-loadable",
+    "mobility tiers",
+    "scenario packs",
+    "infrastructure hazard layer"
+  ],
+  "leading_approach": "browser-based offline bundle (PMTiles + MapLibre) on USB",
+  "history": "CDLP since Nov 2013",
+  "sprint": {
+    "start": "2026-10-13",
+    "end": "2026-10-26"
+  },
+  "trigger": [
+    "own 911 call/SOS",
+    "WEA on device",
+    "NWS alerts API",
+    "FEMA IPAWS feed",
+    "manual"
+  ],
+  "propagation": {
+    "methods": [
+      "Quick Share/AirDrop/Bluetooth",
+      "phone hotspot local web page",
+      "USB"
+    ],
+    "core_bundle_target_mb": 25,
+    "region_packs": "pulled later"
+  },
+  "scale": [
+    "individual",
+    "small group",
+    "county",
+    "state",
+    "federal"
+  ],
+  "mobility": [
+    "foot",
+    "bike",
+    "small engine"
+  ],
+  "worst_case": "nuclear",
+  "comms_ladder": [
+    "cell/wifi",
+    "T-Satellite direct-to-cell",
+    "phone built-in satellite",
+    "Starlink terminal",
+    "truck satellite relay",
+    "phone mesh/LoRa",
+    "store-and-forward",
+    "offline"
+  ],
+  "repo": "https://github.com/skiiwa67-collab/cellular-disaster-logistics",
+  "branch": "one-to-many"
+}

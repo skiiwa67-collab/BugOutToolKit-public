@@ -1,0 +1,97 @@
+{
+ "route_nav": {"color": "#FFF6C4", "casing": "#0E1116", "name": "codex ivory (the app fallback, now declared)", "style": "solid",
+  "width": {"zoom_dp": {"10": 2.25, "13": 3.0, "16": 4.0, "18": 4.5}, "rule": "solid; >= errand(contextual)+1dp and <= bug-out-0.5dp at every zoom; casing +2dp per side (2-pass)", "casing_extra_dp_per_side": 2},
+  "satellite": {"color": "#FFF6C4", "casing": "#0B0D12"}, "z_order": "above errand+family, below bug-out"},
+ "$schema": "../../../Da-Vinci/bug-out-toolset-20261013/codex-style-v1/theme-template/theme-template.json",
+ "id": "ada_theme",
+ "name": "Ada's theme",
+ "creator": "Ada",
+ "source": "Engineering bench: deep teal over graphite, crisp monospace data text, calm and low-glare",
+ "functional": "$ref:functional-locked.json",
+ "colors": {
+  "bg": "#0F1A1C",
+  "bg2": "#132225",
+  "panel": "#182327",
+  "ink": "#E8F1F2",
+  "ink2": "#A9BDC0",
+  "rule": "#2C3E42",
+  "road": "#2A3A3E",
+  "road2": "#3E5257",
+  "water": "#0C2A30",
+  "banner": "#0E3A3B",
+  "bannertxt": "#FFFFFF",
+  "casing": "#0E1116",
+  "shield": "#FFFFFF",
+  "accent": "#7FD1C1",
+  "motorway": "#7D7CFD",
+  "trunk": "#A07834",
+  "hwy_casing": "#0F1A1C",
+  "street_casing": "#0F1A1C"
+ },
+ "shield_text": "#0F1A1C",
+ "map_label": "#CFE3E5",
+ "speed_limit_sign": {
+  "fill": "#FFFFFF",
+  "text": "#000000"
+ },
+ "type": {
+  "header": "Atkinson Hyperlegible",
+  "body": "monospace",
+  "body_min_sp": 14,
+  "road_label_sp": 14,
+  "speed_numeral_sp": 38
+ },
+ "tap_dp": {
+  "min": 48,
+  "critical": 64
+ },
+ "ornament": {
+  "textures": false,
+  "contours": false,
+  "over_map_data": false
+ },
+ "low_power": {
+  "flat": true,
+  "textures": false,
+  "sfumato": false
+ },
+ "functional_exceptions": [],
+ "accent_note": "teal #7FD1C1 is UI chrome only (selection, headers); YOU stays locked #56B4E9 with white ring.",
+ "chips": {
+  "chip_bg": "#182327",
+  "chip_fg": "#E8F1F2",
+  "chip_border": "#ECF3F4",
+  "chip_icon": "#7FD1C1"
+ },
+ "eta_fg": "#7FD1C1",
+ "over_limit_fg": "#E69F00",
+ "you_label": {
+  "bg": "#56B4E9",
+  "fg": "#0F1A1C",
+  "border": "#0F1A1C",
+  "border_dp": 1
+ },
+ "map_pin": {
+  "fill": "#FFFFFF",
+  "keyline": "#0F1A1C"
+ },
+ "satellite_best_guess": {
+  "status": "PROVISIONAL",
+  "note": "Best guess per Chris 2026-10-21 (SATELLITE-BEST-GUESS-RULE.md). Satellite view not live; replaced later by outline/color logic. Do not tune further.",
+  "route_casing": "#0F1A1C",
+  "route_casing_extra_width_dp": 4,
+  "route_core": "locked functional route colors (unchanged)",
+  "label_text": "#FFFFFF",
+  "label_halo": "#0F1A1C",
+  "label_halo_width_dp": 3,
+  "label_scrim": {
+   "enabled_default": false,
+   "color": "#0B0D12",
+   "opacity": 0.45,
+   "corner_dp": 4
+  },
+  "shield_casing": "#0F1A1C",
+  "marker_casing": "#0F1A1C",
+  "preview_rule": "any satellite mock uses a synthetic texture labeled 'synthetic, not real imagery'"
+ }
+}

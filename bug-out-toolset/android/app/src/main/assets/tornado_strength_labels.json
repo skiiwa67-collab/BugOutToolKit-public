@@ -1,0 +1,33 @@
+{
+ "note": "words are the accessibility label + app copy, never baked into art. 'Your estimate, not official'.",
+ "picks": {
+  "1_branches": {
+   "a11y": "Branches, light debris",
+   "app_shows": "Weak (~EF0-1)"
+  },
+  "2_shingles": {
+   "a11y": "Shingles gone / weak roof off",
+   "app_shows": "Strong (~EF1-2)"
+  },
+  "3_roof_off": {
+   "a11y": "Roof off, walls standing",
+   "app_shows": "Strong-severe (~EF2-3)"
+  },
+  "4_walls_down": {
+   "a11y": "Outside walls down",
+   "app_shows": "Severe (~EF3)"
+  },
+  "5_flattened": {
+   "a11y": "Flattened to foundation",
+   "app_shows": "Violent (~EF4-5)"
+  },
+  "6_cars_cows": {
+   "a11y": "Cars, cows thrown",
+   "app_shows": "Violent (~EF3-5)"
+  },
+  "7_cant_tell": {
+   "a11y": "Can't tell",
+   "app_shows": ""
+  }
+ }
+}

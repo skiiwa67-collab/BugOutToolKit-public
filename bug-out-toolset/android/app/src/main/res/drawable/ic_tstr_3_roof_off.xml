@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tornado strength pick 3_roof_off: wordless, single color (tint in app) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:name="3_roof_off" android:fillColor="#FFF2F2F2" android:fillType="evenOdd" android:pathData="M6.44,8.38L21.17,5.25L13.21,0.50L12.00,0.50ZM5.50,20.38L10.66,20.38L10.66,14.78L13.34,14.78L13.34,20.38L18.50,20.38L18.50,10.98L5.50,10.98ZM7.07,12.54L9.31,12.54L9.31,14.78L7.07,14.78ZM23.50,22.40L23.50,20.83L0.50,20.83L0.50,22.40Z"/>
+</vector>

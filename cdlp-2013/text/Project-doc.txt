@@ -1,0 +1,13 @@
+﻿    • Spec Sheet
+    • Design Ideas
+    • 
+    • To route traffic(Citizens Out), (In)rescue personnel, and government logistics support in the event of  damage to roadways and city infrastructure.
+    • Data collection from real time server input such as USGS servers and the end user phone data collection system.
+    • Modular support for trucking companies, first responders, government officials, and military.
+    • Integration into Google maps and retail mapping programs could be modular and on for payment basis using the FEMA national disaster database along with AGIS mapping service program.
+    • Features would include earthquake data,  flood data, damage to infrastructure such as gas main ruptures, damage to bridges, downed power lines, trees blocking roadways etc. 
+    • Since damaged infrastructure also includes cell phone towers, the first responders equipment, would have redundancy built into the system(using radio web system...see ideas doc)by being integrated into all end user phones. 
+    • Official devices with our program on it would contain the entire database for the surrounding area.
+    • ANY end user device could be turned into an official device by a special code entered by a first responder, government official, or ranking military personnel.
+    • Multiple routes could be calculated and saved on users devices encase of total communication failure. 
+    • Routes for family’s and friends. Coordination of families routes so families separated at time of disaster have a faster way of being reunited..This actually could be incorporated into existing Social media apps such as Facebook, Google+ etc.

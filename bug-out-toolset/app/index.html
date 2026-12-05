@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bug-Out Toolset</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#111">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><b>BUG-OUT</b> <select id="scenario"></select>
+<select id="tier"><option value="foot">On foot</option><option value="bike">Bike</option><option value="engine">Small engine</option></select>
+<label class="drill"><input type="checkbox" id="drill"> DRILL</label></header>
+<div id="banner" hidden>DRILL — not real</div>
+<main><svg id="map" viewBox="0 0 400 300" aria-label="map"></svg>
+<div id="layers"><label><input type="checkbox" data-l="clusters" checked> Clusters</label><label><input type="checkbox" data-l="hazards" checked> Hazards</label><label><input type="checkbox" data-l="route" checked> Route</label><label><input type="checkbox" data-l="family"> Family</label></div></main>
+<section id="sheet"><div id="status"></div><button id="go">BUG OUT</button>
+<nav><button data-p="inv">Inventory</button><button data-p="grp">Group</button><button data-p="ppl">People</button><button data-p="rep">Reports</button><button data-p="drl">Drill</button></nav>
+<div id="panel"></div></section>
+<script src="app.js"></script></body></html>

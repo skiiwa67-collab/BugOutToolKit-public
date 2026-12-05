@@ -1,0 +1,21 @@
+# Triage: Perseus review of 0.6.19 (REVIEW-0.6.19-perseus.md), checked against 0.6.21 (996ad07) and fixed in 0.6.22 (vc34)
+Ada, 2026-10-14 CT. One line per finding. Tests are in `android/app/src/test/java/com/skiiwa/bugout/`.
+
+1. FIXED (0.6.20). Walk/bike use their own floors: `Tunables.floorMph` (walk 3 / bike 10 / drive 45, Settings) via `LaneStorm.straightLineEta(dist, mph, mode)` and `MyPlans.pinValue(..., mode)`. Test `V0620Test.p1_perModeFloors`, `V0618Test.b1_walkingEstimateFallsBackToModeFloorEstimated`. 0.6.22 also drops the double 15 min margin (Helios F5): `V0622Test.f5_pinMarginNotAdded`.
+2. FIXED (0.6.20). Faces never READY unless the bytes really were blurred (`PhotoShare.prepare`: no blurrer / null / unchanged bytes -> HELD "faces found but not blurred"). Test `V0620Test.p2_facesHeldUnlessBlurred`. ML Kit adapter still not wired, so every photo with faces is HELD.
+3. FIXED (0.6.20 + 0.6.22). Storm radius runs live: `StormWatch.evaluate` (LaneStorm rev 3 math) is called from `MainActivity` (alert path) and `MyPlansScreen` (Plans storm check). 0.6.22 ports Helios rev 3 G1-G6 and routes it through AlertLogicTree. Tests `V0620Test.p3_stormWatchWired`, `V0622Test.g1..g6`, `stormWatchTreeInputsReachTree`, `liveAppWiresTreePinAndRoute`.
+4. FIXED (0.6.20 + 0.6.22). Notification path is AppAlerts -> AlertHub -> AlertNotifier -> PushGate -> AndroidAlertSink (the only `.notify(`). 0.6.22 puts AlertLogicTree ahead of it. Tests `V0620Test.noNotificationPathBypassesGate`, `crowdOnlyNoNotificationWhileOfficialsUp_pushesInGridDown`, `V0622Test.treeRunsThroughHubAndGate`.
+5. SETTING (0.6.23, Chris 9:16). `AlertTreeParams.gridDownScope`, default PER_AREA with app-wide fallback; test `V0623Test.q1_gridDownScopeDefaultPerArea`. Was: grid-down is app-wide (one FeedMode). Per-area grid-down is a rule question (cell vs county, and how "far feed fresh" is weighed); documented in PushGate.kt and AppAlerts.kt. Not coded.
+6. FIXED (0.6.20). Location blur toggle 0.6 mi / 0.25 mi in Settings, persisted (`MainActivity` Settings chip, prefs "photos"/blurMi). Test `V0620Test.p5p6_blurToggleAndConsentPersisted`.
+7. FIXED (0.6.20). Photo consent and share default persisted (`PhotoShare.load/save`). Test `V0620Test.p5p6_blurToggleAndConsentPersisted`.
+8. FIXED (0.6.20). Departure field owns its text (`NumField` keyed on label), so it doesn't rewrite while typing. Test `V0620Test.p7_leaveInDoesNotRewrite`.
+9. PARTIAL -> mostly FIXED (0.6.22). Now Settings that warn: ASSUMED_STAY_H, STAY_CHIPS, ROLLING_H, photosDefaultOn, lastKnownPollS, TABLE_STALE_MIN (0.6.20); 0.6.22 adds ROAD_FACTOR (warns 1.0-2.5), LaneStorm.NORMAL_WARN_LOW/HIGH, GpsFix.STALE_MS, Declutter STOP/MAX/MIN/JITTER. Tests `V0620Test.p8_settings`, `V0622Test.p9_roadFactorIsSettingWarnsNotClamps`, `p9_otherFormerConstsAreVars`. Still enum constants: TravelMode kmh and AuthLevel levels (these are identities, not thresholds; mode speeds used for ETAs already come from Tunables floors).
+10. SETTING (0.6.23, Chris 9:16). Checkbox `a5MapsToFema`, default ON (FEMA); test `V0623Test.q2_a5Checkbox`. Was: legacy A5 (incident command) decodes to LOCAL; Perseus suggests FEMA until Q1 is answered. This changes authority ranking, so it waits for Chris (Perseus Q1). Not coded.
+11. FIXED (0.6.20). Splash and menu say "BugOutToolKit". Test `V0620Test.splashName`.
+12. FIXED (0.6.20). Plans headers have end padding clear of the Close pill (`MyPlansScreen.H`, 72 dp). Visual check on device still needed (Da Vinci).
+13. FIXED (0.6.22). "Active route: none" now says the dashed lines are overlays, not a route (`MyPlans.activeRouteLabel`). Test `V0622Test.p13_activeRouteLabelExplainsOverlay`.
+14. FIXED (0.6.20 + 0.6.22). Parsing accepts comma decimals and warns on negatives (`MyPlans.parseNum`, 0.6.20); 0.6.22 formats with Locale.US so the field text always parses. Tests `V0620Test.numParsing`, `V0622Test.p14_numFieldLocaleSafe`.
+15. FIXED (0.6.20). Plans shows "Plans: driving · Map tab: walking (separate setting)" under the mode chips (`MyPlansScreen`). 0.6.23: `MyPlans.modeCue`, test `V0623Test.t15_mapModeCue`.
+
+Note B2 (destination status elvis): FIXED in 0.6.20 (`MyPlans.destLines`), tests in V0620Test/MyPlansTest.
+Cyber items: parked (not triaged).

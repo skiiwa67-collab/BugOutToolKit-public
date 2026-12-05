@@ -1,0 +1,15 @@
+﻿First Phase
+Sacramento Area Basemap
+
+    • Collect data on bridges and using past info on bridges that have failed, come up with a failure scale system.
+    • Asign scale system to bridges in the basemap region. 
+    • Build a simple routing overlay system that can then be controlled by our bridge scale.
+    • Begin work on icons to display clearly what the routing system is doing for the user.
+    • Path of least resistance times 4
+    • Use the Path of least resistance algorithms to build up to four different routes that are color coded from best to worst.(using also percentages for better clarification) 
+    • Begin hooks in app that will allow for ANY type of situation to be added at a later date.(Example-Nuclear plant containment failure etc)
+    • Backend pulldown database menu for end user realtime data collection. 
+    • Begin work on a simple simulation of traffic flow, both human and vehicular, that can then be use to better rout people out and supplies in using the realtime data being collected.
+    • Get with Marketing to start going over the many revenue streams possible and which one we should start pushing. 
+    • Begin trying to asses the different means of running the backend of the while system with an eye towards cost/reliability.
+    • Start discussions with companies required to make the Wireless web feature work EVERYWERE!   

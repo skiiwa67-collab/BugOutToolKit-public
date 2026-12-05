@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI labels only. Encyclopedia content lives in assets/encyclopedia/*.json (versioned). No translations yet. -->
+<resources>
+    <!-- 0.6.97 naming: the one app name string (launcher label, permission pop-ups). -->
+    <string name="app_name">BugOutToolKit</string>
+    <string name="enc_title">Encyclopedia</string>
+    <string name="enc_open">What to do</string>
+    <string name="enc_back">Back</string>
+    <string name="enc_close">Close</string>
+    <string name="enc_sources">Sources</string>
+    <string name="enc_pending">pending source check</string>
+    <string name="enc_reviewed">Reviewed %1$s · content %2$s</string>
+    <string name="enc_step">Step %1$d</string>
+    <string name="enc_missing">Encyclopedia content missing from this build.</string>
+    <!-- 0.6.58 no-route sheet (Da Vinci + Saxon final wording) -->
+    <string name="noroute_title">No route found</string>
+    <string name="noroute_sub_default">Pick another way to get there.</string>
+    <string name="noroute_sub_noroad">No road connects to this spot.</string>
+    <string name="noroute_sub_offline">Routing engine failed to start. Tap Try again.</string>
+    <string name="noroute_sub_nodata">Routing data not on this device.</string>
+    <string name="noroute_getdata">Get routing data from a nearby phone</string>
+    <!-- vc114 E4: proposed copy, Da Vinci to finalize -->
+    <string name="noroute_sub_offmap">This spot is outside the offline map or far from any road.</string>
+    <string name="noroute_sub_timeout">Routing took longer than 20 seconds. Tap Retry.</string>
+    <string name="noroute_sub_avoided">Every route crosses an avoided area.</string>
+    <string name="noroute_retry">Try again</string>
+    <string name="noroute_keep">Keep last route</string>
+    <string name="noroute_walk">Try walking</string>
+    <string name="noroute_drive">Try driving</string>
+    <string name="noroute_road">Route to nearest road</string>
+    <string name="noroute_intersection">Route to nearest intersection</string>
+    <string name="noroute_nearby">Nearby places</string>
+    <string name="noroute_from_dest">%1$s · %2$s from destination</string>
+    <string name="noroute_dist_from_dest">%1$s from destination</string>
+    <string name="noroute_pick">Pick a spot nearby</string>
+    <string name="noroute_cancel">Cancel</string>
+    <!-- vc136 item 1: bottom-bar pill label (wraps to 2 lines at 1.5x). -->
+    <string name="emergency_route">Emergency Route</string>
+    <!-- vc137 v1-b-a: Bug Out tab label; "Emergency" is the alternate. -->
+    <string name="bug_out">Bug Out</string>
+    <string name="emergency_alt">Emergency</string>
+</resources>

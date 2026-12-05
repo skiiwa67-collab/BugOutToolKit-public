@@ -1,0 +1,19 @@
+[
+{"id":"D41d","title":"GRID_DOWN exit: 1 good poll stays; needs 15 min fresh + 3 good polls; crowd alert stays shown, relabeled, no push","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1"},{"key":"k2","northMi":1.2}],"expect":{"level":"TOP","push":true}},
+ {"tMin":14,"poll":{"nws_cap":"good"},"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":15,"poll":{"nws_cap":"fail"},"expect":{"mode":"GRID_DOWN","push":true}},
+ {"tMin":28,"pollSeries":[{"feed":"nws_cap","how":"good","fromMin":16,"toMin":30}],"note":"fresh 14 min, many polls","expect":{"mode":"GRID_DOWN"}},
+ {"tMin":31,"poll":{"nws_cap":"good"},"note":"fresh 15 min","expect":{"mode":"NORMAL","level":"TOP","push":false,"labelContains":"Ground reports, not confirmed"}}]},
+{"id":"D41d-polls","title":"GRID_DOWN exit: fresh 20 min but only 2 good polls in a row -> stays GRID_DOWN","feeds":[{"id":"nws_cap","intervalMin":1}],"params":{"gridDownExitPolls":3},"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"poll":{"nws_cap":"good"}},
+ {"tMin":33,"poll":{"nws_cap":"good"},"note":"2nd good poll, fresh 20 min","expect":{"mode":"GRID_DOWN"}},
+ {"tMin":34,"poll":{"nws_cap":"good"},"note":"3rd good poll","expect":{"mode":"NORMAL"}}]},
+{"id":"D41d-flap","title":"GRID_DOWN exit: a failed poll resets the fresh clock","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":20,"pollSeries":[{"feed":"nws_cap","how":"good","fromMin":13,"toMin":20}]},
+ {"tMin":21,"poll":{"nws_cap":"fail"},"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":30,"pollSeries":[{"feed":"nws_cap","how":"good","fromMin":22,"toMin":30}],"note":"17 min since first good, 8 since reset","expect":{"mode":"GRID_DOWN"}}]},
+{"id":"D41-pending","title":"Queued crowd push is dropped if officials come back before it is sent","feeds":[{"id":"nws_cap","intervalMin":1}],"steps":[{"note":"feeds fail 12 min","tMin":12,"pollSeries":[{"feed":"nws_cap","how":"fail","fromMin":0,"toMin":12}],"expect":{"mode":"GRID_DOWN"}},
+ {"tMin":13,"reports":[{"key":"k1"},{"key":"k2","northMi":1.2}],"expect":{"push":true}},
+ {"tMin":31,"pollSeries":[{"feed":"nws_cap","how":"good","fromMin":14,"toMin":31}],"expect":{"mode":"NORMAL","push":false}}]}
+]

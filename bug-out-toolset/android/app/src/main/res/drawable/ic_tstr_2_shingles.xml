@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tornado strength pick 2_shingles: wordless, single color (tint in app) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:name="2_shingles" android:fillColor="#FFF2F2F2" android:fillType="evenOdd" android:pathData="M20.59,0.50L19.67,0.50L17.38,1.57L18.18,3.29L21.23,1.87ZM20.74,5.60L20.08,7.39L23.24,8.54L23.50,7.83L23.50,6.61ZM16.58,7.16L12.00,2.91L11.37,3.50L12.67,7.84L8.86,9.18L7.88,6.73L2.82,11.42L5.50,11.42L5.50,20.38L10.66,20.38L10.66,14.78L13.34,14.78L13.34,20.38L18.50,20.38L18.50,11.42L21.18,11.42L17.09,7.63L16.16,10.98L15.30,10.98L13.12,9.63L13.34,5.82ZM9.31,12.54L9.31,14.78L7.07,14.78L7.07,12.54ZM0.50,20.83L0.50,22.40L23.50,22.40L23.50,20.83Z"/>
+</vector>

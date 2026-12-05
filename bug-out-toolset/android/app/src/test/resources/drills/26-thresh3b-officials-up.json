@@ -1,0 +1,1041 @@
+[
+{
+"id": "D80",
+"title": "Officials up, low-threat event, one trusted report -> supports only, no push",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "k1",
+"track": [
+9,
+0
+],
+"event": "rain",
+"highThreat": false,
+"severity": 2,
+"cone": "inside",
+"stormTrack": "toward",
+"user": "u1"
+}
+],
+"expect": {
+"push": false,
+"userPush": {
+"u1": false
+}
+}
+}
+]
+},
+{
+"id": "D81",
+"title": "Officials up, tornado, zero-trust reporter, heading toward u1 in path -> push to u1 only",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1"
+},
+{
+"key": "z1x",
+"id": "bystander",
+"user": "u2",
+"event": "tornado",
+"highThreat": true,
+"severity": 5,
+"cone": "outside",
+"stormTrack": "away",
+"trust": "zero"
+}
+],
+"expect": {
+"userPush": {
+"u1": true,
+"u2": false
+}
+}
+}
+]
+},
+{
+"id": "D81-unknown",
+"title": "Officials up, fire, unknown reporter heading toward u1 -> push u1",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "fire",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "unknown",
+"user": "u1"
+}
+],
+"expect": {
+"userPush": {
+"u1": true
+}
+}
+}
+]
+},
+{
+"id": "D82-opposite",
+"title": "Officials up, tornado, u1 on opposite side of track -> no push",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "oppositeEnd",
+"stormTrack": "away",
+"trust": "zero",
+"user": "u1"
+}
+],
+"expect": {
+"userPush": {
+"u1": false
+}
+}
+}
+]
+},
+{
+"id": "D82-wind",
+"title": "Officials up, fire, u1 upwind (wrong side of wind) -> no push",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "fire",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"headingOffDeg": 170
+}
+],
+"expect": {
+"userPush": {
+"u1": false
+}
+}
+}
+]
+},
+{
+"id": "D83-Sev-in",
+"title": "Tunable zeroTrustMinSeverity=3: severity-4 report -> push u1",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustMinSeverity": 3
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 4,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1"
+}
+],
+"expect": {
+"userPush": {
+"u1": true
+}
+}
+}
+]
+},
+{
+"id": "D83-Sev-out",
+"title": "Tunable zeroTrustMinSeverity=5: severity-4 report -> no push",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustMinSeverity": 5
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 4,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1"
+}
+],
+"expect": {
+"userPush": {
+"u1": false
+}
+}
+}
+]
+},
+{
+"id": "D83-Sev-edge",
+"title": "Tunable zeroTrustMinSeverity=4: severity-4 report -> push u1",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustMinSeverity": 4
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 4,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1"
+}
+],
+"expect": {
+"userPush": {
+"u1": true
+}
+}
+}
+]
+},
+{
+"id": "D83-Sev-range",
+"title": "Tunable zeroTrustMinSeverity=9 out of range -> settings warning, value kept (warn, never clamp)",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustMinSeverity": 9
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 4,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1"
+}
+],
+"expect": {
+"threatWarning": "zeroTrustMinSeverity",
+"settingKept": {
+"zeroTrustMinSeverity": 9
+}
+}
+}
+]
+},
+{
+"id": "D83-Margin-in",
+"title": "Tunable zeroTrustConeMarginMi=0.25: report cone margin 0.5 mi within threshold -> push u1",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustConeMarginMi": 0.25
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"coneMarginMi": 0.5
+}
+],
+"expect": {
+"userPush": {
+"u1": true
+}
+}
+}
+]
+},
+{
+"id": "D83-Margin-out",
+"title": "Tunable zeroTrustConeMarginMi=0.75: same report cone margin 0.5 mi outside threshold -> no push",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustConeMarginMi": 0.75
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"coneMarginMi": 0.5
+}
+],
+"expect": {
+"userPush": {
+"u1": false
+}
+}
+}
+]
+},
+{
+"id": "D83-Margin-edge",
+"title": "Tunable zeroTrustConeMarginMi=0.5: report exactly at threshold -> push u1 (inclusive)",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustConeMarginMi": 0.5
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"coneMarginMi": 0.5
+}
+],
+"expect": {
+"userPush": {
+"u1": true
+}
+}
+}
+]
+},
+{
+"id": "D83-Margin-range",
+"title": "Tunable zeroTrustConeMarginMi=-1 out of range -> settings warning, value kept (warn, never clamp)",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustConeMarginMi": -1
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"coneMarginMi": 0.5
+}
+],
+"expect": {
+"threatWarning": "zeroTrustConeMarginMi",
+"settingKept": {
+"zeroTrustConeMarginMi": -1
+}
+}
+}
+]
+},
+{
+"id": "D83-Heading-in",
+"title": "Tunable zeroTrustHeadingMaxDeg=45: report heading off 30 deg within threshold -> push u1",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustHeadingMaxDeg": 45
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"headingOffDeg": 30
+}
+],
+"expect": {
+"userPush": {
+"u1": true
+}
+}
+}
+]
+},
+{
+"id": "D83-Heading-out",
+"title": "Tunable zeroTrustHeadingMaxDeg=20: same report heading off 30 deg outside threshold -> no push",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustHeadingMaxDeg": 20
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"headingOffDeg": 30
+}
+],
+"expect": {
+"userPush": {
+"u1": false
+}
+}
+}
+]
+},
+{
+"id": "D83-Heading-edge",
+"title": "Tunable zeroTrustHeadingMaxDeg=30: report exactly at threshold -> push u1 (inclusive)",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustHeadingMaxDeg": 30
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"headingOffDeg": 30
+}
+],
+"expect": {
+"userPush": {
+"u1": true
+}
+}
+}
+]
+},
+{
+"id": "D83-Heading-range",
+"title": "Tunable zeroTrustHeadingMaxDeg=270 out of range -> settings warning, value kept (warn, never clamp)",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"zeroTrustHeadingMaxDeg": 270
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"headingOffDeg": 30
+}
+],
+"expect": {
+"threatWarning": "zeroTrustHeadingMaxDeg",
+"settingKept": {
+"zeroTrustHeadingMaxDeg": 270
+}
+}
+}
+]
+},
+{
+"id": "D84",
+"title": "Officials up, property-only threat (fire) in path, heading toward u1 -> push",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "fire",
+"highThreat": true,
+"harm": "property",
+"severity": 4,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1"
+}
+],
+"expect": {
+"userPush": {
+"u1": true
+}
+}
+}
+]
+},
+{
+"id": "D85",
+"title": "Reporter whose rights were revoked (nonsense track record) -> report ignored, no push",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "bad1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"id": "rv",
+"rights": "revoked",
+"track": [
+0,
+8
+]
+}
+],
+"expect": {
+"ignored": [
+"rv"
+],
+"userPush": {
+"u1": false
+}
+}
+}
+]
+},
+{
+"id": "D86-off",
+"title": "New reporter, newReporterOptIn off -> ignored",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"newReporterOptIn": false
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "n1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"id": "nr",
+"newReporter": true
+}
+],
+"expect": {
+"ignored": [
+"nr"
+],
+"userPush": {
+"u1": false
+}
+}
+}
+]
+},
+{
+"id": "D86-on",
+"title": "New reporter, newReporterOptIn on -> counts",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"newReporterOptIn": true
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "n1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1",
+"id": "nr",
+"newReporter": true
+}
+],
+"expect": {
+"counted": [
+"nr"
+],
+"userPush": {
+"u1": true
+}
+}
+}
+]
+},
+{
+"id": "D87-noise",
+"title": "alertSensitivity low: support-level noise suppressed",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"alertSensitivity": "low"
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "k1",
+"track": [
+9,
+0
+],
+"event": "rain",
+"highThreat": false,
+"severity": 2,
+"cone": "inside",
+"user": "u1"
+}
+],
+"expect": {
+"push": false,
+"userPush": {
+"u1": false
+}
+}
+}
+]
+},
+{
+"id": "D87-keep",
+"title": "alertSensitivity low never suppresses a high-threat in-path push",
+"feeds": [
+{
+"id": "nws_cap",
+"intervalMin": 1
+}
+],
+
+"threatSettings": {
+"alertSensitivity": "low"
+},
+"steps": [
+{
+"note": "officials up",
+"tMin": 1,
+"poll": {
+"nws_cap": "good"
+}
+},
+{
+"tMin": 2,
+"reports": [
+{
+"key": "z1",
+"event": "tornado",
+"highThreat": true,
+"harm": "life",
+"severity": 5,
+"cone": "inside",
+"stormTrack": "toward",
+"trust": "zero",
+"user": "u1"
+}
+],
+"expect": {
+"userPush": {
+"u1": true
+}
+}
+}
+]
+}
+]

@@ -1,0 +1,27 @@
+# Secrets and local config — never commit
+.env
+.env.*
+!.env.example
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+google-services.json
+GoogleService-Info.plist
+credentials.json
+service-account*.json
+secrets.*
+*.secret
+# Build output / tooling
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.log
+# Python
+**/__pycache__/
+*.py[cod]

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:name="ice_storm" android:fillColor="#FF000000" android:fillType="evenOdd" android:pathData="M12.11,11.04L13.00,16.00L13.97,10.58L15.11,10.29L16.00,16.00L17.00,9.60L16.90,9.60L19.40,8.01L19.40,22.60L21.40,22.60L21.40,6.60L23.00,6.60L23.00,5.20L21.40,5.20L21.40,4.00L19.40,4.00L19.40,5.20L17.80,5.20L17.80,6.60L19.19,6.60L15.74,8.79L12.00,9.73L8.26,8.79L4.81,6.60L6.20,6.60L6.20,5.20L4.60,5.20L4.60,4.00L2.60,4.00L2.60,5.20L1.00,5.20L1.00,6.60L2.60,6.60L2.60,22.60L4.60,22.60L4.60,8.01L6.79,9.40L6.00,9.40L7.00,14.60L7.88,10.04L9.32,10.40L9.00,10.40L10.00,17.20L10.94,10.81L11.84,11.03L12.00,11.05Z"/>
+</vector>

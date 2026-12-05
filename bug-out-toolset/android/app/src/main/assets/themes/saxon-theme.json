@@ -1,0 +1,194 @@
+{
+ "$schema": "../../../Da-Vinci/bug-out-toolset-20261013/codex-style-v1.8/theme-template/theme-template.json",
+ "id": "saxon",
+ "name": "Saxon's theme",
+ "creator": "Saxon",
+ "source": "Starship launch night: deep-space navy/graphite, stainless steel grays, ice-cyan accent",
+ "functional": "$ref:functional-locked.json",
+ "colors": {
+  "bg": "#081838",
+  "bg2": "#0D2148",
+  "panel": "#141C28",
+  "ink": "#F2F5F8",
+  "ink2": "#B8C2CE",
+  "rule": "#3A4656",
+  "road": "#20344F",
+  "road2": "#293E58",
+  "water": "#1D4C80",
+  "banner": "#1C2430",
+  "bannertxt": "#FFFFFF",
+  "shield": "#E6EAEF",
+  "accent": "#9AF0FF",
+  "casing": "#F5F5F5",
+  "motorway": "#148B84",
+  "trunk": "#916800",
+  "hwy_casing": "#030A1C",
+  "street_casing": "#081838"
+ },
+ "shield_text": "#1A120A",
+ "speed_limit_sign": {
+  "fill": "#FFFFFF",
+  "text": "#000000"
+ },
+ "type": {
+  "header": "Atkinson Hyperlegible",
+  "body": "Atkinson Hyperlegible",
+  "body_min_sp": 14,
+  "road_label_sp": 14,
+  "speed_numeral_sp": 38
+ },
+ "tap_dp": {
+  "min": 48,
+  "critical": 64
+ },
+ "ornament": {
+  "textures": false,
+  "contours": false,
+  "over_map_data": false
+ },
+ "low_power": {
+  "flat": true,
+  "textures": false,
+  "sfumato": false,
+  "route_fx_motion": "slow 10 s period (pulse_hz 0.1)"
+ },
+ "functional_exceptions": [],
+ "accent_note": "ice cyan #9AF0FF is UI chrome only (selection, headers); YOU stays locked #56B4E9 with white ring. dE2000-ish vs YOU: 29.8 normal / 28.8 deut.",
+ "chips": {
+  "chip_bg": "#141C28",
+  "chip_fg": "#F2F5F8",
+  "chip_border": "#E4E8EC",
+  "chip_icon": "#F2F5F8"
+ },
+ "satellite_best_guess": {
+  "status": "PROVISIONAL",
+  "note": "Best guess per Chris 2026-10-21; template has no satellite slots. To be replaced by outline/color logic later. Satellite imagery is mid-tone and varied, so dark casing + light/bright core reads on both light and dark ground.",
+  "route_casing": "#0B1220",
+  "route_casing_extra_width_dp": 4,
+  "route_core": "locked functional route colors (unchanged)",
+  "label_text": "#FFFFFF",
+  "label_halo": "#0B1220",
+  "label_halo_width_dp": 3,
+  "label_scrim": {
+   "enabled_default": false,
+   "color": "#0B0D12",
+   "opacity": 0.45,
+   "corner_dp": 4
+  },
+  "shield_casing": "#0B1220",
+  "marker_casing": "#0B0D12"
+ },
+ "route_nav": {
+  "color": "#FFF6C4",
+  "casing": "#0E1116",
+  "name": "launch-light ivory",
+  "style": "solid",
+  "width": {
+   "zoom_dp": {
+    "10": 2.25,
+    "13": 3.0,
+    "16": 4.0,
+    "18": 4.5
+   },
+   "rule": "solid; >= errand(contextual)+1dp and <= bug-out-0.5dp at every zoom; casing +2dp per side (2-pass)",
+   "casing_extra_dp_per_side": 2
+  },
+  "satellite": {
+   "color": "#FFF6C4",
+   "casing": "#0B0D12"
+  },
+  "note": "Saxon v1.3: blue-cyan tested and rejected (CVD dE2000 <=5 vs YOU/slate family). #FFF6C4 dE2000 vs bug-out yellow 16.5/16.1/17.9 and family white 16.7/16.5/16.6 (normal/deut/prot); lowest vs grocery errand 18.7/13.3/12.0, separated by shape (errand thin dashed vs nav solid wider)."
+ },
+ "version": "1.7",
+ "route_fx": {
+  "schema": "codex-style-v1.8 route_fx (Da Vinci locked 2026-10-21)",
+  "motion": "full",
+  "motion_modes": [
+   "full",
+   "reduced",
+   "static"
+  ],
+  "amplitude": {
+   "opacity_min": 0.6,
+   "opacity_max": 1.0
+  },
+  "pulse_limits": {
+   "default_hz": 0.5,
+   "max_hz_moving": 1.0,
+   "hard_ceiling_hz": 3.0,
+   "low_power_hz": 0.1
+  },
+  "rules": {
+   "no_fullscreen_or_large_area_flash": true,
+   "never_moves": [
+    "labels",
+    "YOU",
+    "route_geometry"
+   ],
+   "satellite_casing": "#0B0D12",
+   "building_faces": {
+    "source": "nav-3d-v1 check_theme.py fallback for themes without nav3d_style (Saxon has none) + dark.json defaults",
+    "fallback_fill": "#1C2534",
+    "fallback_edge": "#3C4858",
+    "dark_fill": "#1A1F25",
+    "dark_edge": "#262C34"
+   }
+  },
+  "charger_fx": {
+   "core": "#A8C0D0",
+   "glow": "#D0D0E8",
+   "spark": "#A8D8F8",
+   "pulse_hz": 0.5,
+   "static_frame": "core solid + glow halo at 0.8 opacity, sparks hidden"
+  },
+  "fuel_fx": {
+   "core": "#70C8B0",
+   "flow": "#F898A8",
+   "pulse_hz": 0.5,
+   "static_frame": "core solid + flow dashes frozen at 1.0 opacity"
+  },
+  "truckstop_icons": {
+   "sleep": {
+    "fg": "#F2F5F8",
+    "bg": "#141C28",
+    "glyph": "crescent moon in circle"
+   },
+   "fuel": {
+    "fg": "#F2F5F8",
+    "bg": "#141C28",
+    "glyph": "pump with hose in square"
+   },
+   "food": {
+    "fg": "#F2F5F8",
+    "bg": "#141C28",
+    "glyph": "fork+knife in triangle (point-up)"
+   },
+   "restroom": {
+    "fg": "#F2F5F8",
+    "bg": "#141C28",
+    "glyph": "two-person figure in hexagon"
+   },
+   "pulse_color": "#70A080",
+   "pulse_hz": 0.5,
+   "static_frame": "all 4 icons solid, pulse ring at 0.8 opacity"
+  },
+  "low_power_variant": {
+   "forces": "slow",
+   "pulse_hz": 0.1,
+   "period_s": 10.0,
+   "motion": "reduced",
+   "triggers": [
+    "low_power"
+   ],
+   "note": "Chris rule: pulse never stops at any speed; low power slows to 10 s period"
+  },
+  "separation_note": "v1.8: fx colors >=10 dE vs other fx types; parts within one fx (core/glow/spark, core/flow) are separated by role/shape (spark thin, glow halo, flow dashes); 6 mutually >=10 is infeasible under the 3:1-vs-building-edge gate (best found 6.8).",
+  "static_when": [
+   "os_remove_animations (reduce motion / animator scale 0)",
+   "screenshot_mode",
+   "fx3d_kill"
+  ]
+ },
+ "over_limit_fg": "#CC9458",
+ "over_limit_note": "Saxon v1.7: over_limit_fg #CC9458 (launch-bronze amber, hue ~31deg) colors the '+N' text in the speed-overlimit-v1 side tab; tab border + triangle stay locked hazard #E69F00. #CC9458 vs #E69F00 dE2000 10.1, vs SOS #D55E00 10.2 (min of normal/deut/prot); 6.48:1 on chip/panel #141C28, 7.1:1 on map bg #0B1220. PENDING CHRIS DECISION: amber #8A5A00 for over-limit. Not adopted here: #8A5A00 is only 2.89:1 on Saxon's #141C28 panel (<4.5 text). Swap if Chris picks it for light/parchment themes only."
+}

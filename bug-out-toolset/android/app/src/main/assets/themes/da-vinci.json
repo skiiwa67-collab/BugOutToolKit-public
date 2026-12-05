@@ -1,0 +1,166 @@
+{
+ "$schema": "../../theme-template/theme-template.json",
+ "id": "davinci",
+ "name": "Da Vinci's theme",
+ "creator": "Da Vinci",
+ "source": "codex-style-v1 Parchment",
+ "functional": "$ref:functional-locked.json",
+ "colors": {
+  "bg": "#F1DFB8",
+  "bg2": "#E9D3A6",
+  "panel": "#F6EDD8",
+  "ink": "#3B2A1A",
+  "ink2": "#5E4630",
+  "rule": "#8A6E4B",
+  "road": "#FDF4DF",
+  "road2": "#F7EAD0",
+  "water": "#AFC4BA",
+  "banner": "#3B2A1A",
+  "bannertxt": "#F6EDD8",
+  "casing": "#0E1116",
+  "shield": "#FFFBF0",
+  "accent": "#7A3B1E",
+  "motorway": "#6D5FFD",
+  "trunk": "#88762A",
+  "hwy_casing": "#FDF4DF",
+  "street_casing": "#C9AF80"
+ },
+ "shield_text": "#1A120A",
+ "map_label": "#3B2A1A",
+ "speed_limit_sign": {
+  "fill": "#FFFFFF",
+  "text": "#000000"
+ },
+ "type": {
+  "header": "EB Garamond",
+  "body": "Atkinson Hyperlegible",
+  "body_min_sp": 14,
+  "road_label_sp": 14,
+  "speed_numeral_sp": 38
+ },
+ "tap_dp": {
+  "min": 48,
+  "critical": 64
+ },
+ "ornament": {
+  "textures": true,
+  "contours": false,
+  "over_map_data": false
+ },
+ "low_power": {
+  "flat": true,
+  "textures": false,
+  "sfumato": false,
+  "variant": "Night Codex",
+  "variant_colors": {
+   "bg": "#14110D",
+   "bg2": "#1C1813",
+   "panel": "#1F1A14",
+   "ink": "#E9DCC0",
+   "ink2": "#BCAA8A",
+   "rule": "#6E5C44",
+   "road": "#3A3127",
+   "road2": "#4A3F32",
+   "water": "#202A2A",
+   "banner": "#2A231A",
+   "bannertxt": "#F3E7CC",
+   "casing": "#F5F5F5",
+   "shield": "#E9DCC0",
+   "accent": "#C9A36A"
+  }
+ },
+ "hazard_encoding": {
+  "triangle": true,
+  "border_dp": 3,
+  "text_label": true,
+  "mandatory": false
+ },
+ "nav_labels": {
+  "sp": 14,
+  "abbreviations": false
+ },
+ "theme_name_display": {
+  "picker": true,
+  "toast_ms": 2000,
+  "map_banner": false
+ },
+ "functional_exceptions": [],
+ "chips": {
+  "chip_bg": "#F6EDD8",
+  "chip_fg": "#3B2A1A",
+  "chip_border": "#271C11",
+  "chip_icon": "#3B2A1A"
+ },
+ "eta_fg": "#2A6234",
+ "over_limit_fg": "#7A5000",
+ "warning_text_day": "#7A5000",
+ "warning_text_note": "amber #E69F00 fails 4.5:1 on parchment; warnings = amber border + triangle + #7A5000 text: 5.40:1 on map bg #EDE0C4, 6.06:1 on panel (pending Chris)",
+ "satellite_best_guess": {
+  "status": "PROVISIONAL",
+  "note": "Best guess per Chris 2026-10-21 (SATELLITE-BEST-GUESS-RULE.md). Satellite view not live; replaced later by outline/color logic. Do not tune further.",
+  "route_casing": "#0B0D12",
+  "route_casing_extra_width_dp": 4,
+  "route_core": "locked functional route colors (unchanged)",
+  "label_text": "#FFFFFF",
+  "label_halo": "#0B0D12",
+  "label_halo_width_dp": 3,
+  "label_scrim": {
+   "enabled_default": false,
+   "color": "#0B0D12",
+   "opacity": 0.45,
+   "corner_dp": 4
+  },
+  "shield_casing": "#0B0D12",
+  "marker_casing": "#0B0D12",
+  "preview_rule": "any satellite mock uses a synthetic texture labeled 'synthetic, not real imagery'"
+ },
+ "you_label": {
+  "bg": "#56B4E9",
+  "fg": "#0B0D12",
+  "border": "#0B0D12",
+  "border_dp": 1
+ },
+ "map_pin": {
+  "fill": "#FFFFFF",
+  "keyline": "#0B0D12"
+ },
+ "route_nav": {
+  "color": "#0D1B6B",
+  "casing": "#FFFFFF",
+  "rim": "#0E1116",
+  "name": "routing blue",
+  "style": "solid",
+  "width": {
+   "zoom_dp": {
+    "10": 4,
+    "13": 5,
+    "16": 6,
+    "18": 7
+   },
+   "rule": "vc117 (Da Vinci dbb16467): solid core; inner ring (casing) +2dp per side; outer rim +1dp per side beyond the ring; width = min(core + selected 1 + 3D 1, 8); no glow in 3D",
+   "casing_extra_dp_per_side": 2,
+   "rim_extra_dp_per_side": 1
+  },
+  "satellite": {
+   "color": "#FFF6C4",
+   "casing": "#0B0D12"
+  },
+  "z_order": "above errand+family, below bug-out"
+ },
+ "route_shield": {
+  "style": "mutcd",
+  "interstate": {
+   "bg": "#033977",
+   "fg": "#FFFFFF",
+   "border": "#0E1116",
+   "border_dp": 1
+  },
+  "us_state": {
+   "bg": "#FFFFFF",
+   "fg": "#000000",
+   "border": "#0E1116",
+   "border_dp": 1
+  }
+ },
+ "status_warn_fg": "#7A5000"
+}

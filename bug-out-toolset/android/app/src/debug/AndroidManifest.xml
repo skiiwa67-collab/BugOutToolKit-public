@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEBUG ONLY (PiP v1 debug hook). Release has no counterpart: no receiver ships. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver android:name=".PipDebugReceiver" android:exported="true" android:permission="android.permission.DUMP">
+            <intent-filter><action android:name="${applicationId}.debug.ENTER_PIP" /></intent-filter>
+            <intent-filter><action android:name="${applicationId}.debug.GATE_SHOTS" /></intent-filter>
+        </receiver>
+    </application>
+</manifest>

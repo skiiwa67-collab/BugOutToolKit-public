@@ -1,0 +1,492 @@
+{
+ "schemaVersion": 1,
+ "contentVersion": "2026-10-14.1",
+ "reviewedOn": "2026-10-13",
+ "reviewDueOn": "2027-10-13",
+ "basis": "Text taken only from the official wording cited in bugout-sec/DESIGN-disaster-encyclopedia.md (Ready.gov/FEMA, CDC, NWS), live-fetched 2026-10-13. Riot step 4 is team guidance approved by Chris and is labeled so. Types without cited wording are marked pending and show no steps.",
+ "disclaimer": "General guidance. Not a substitute for instructions from local authorities. Follow official orders first.",
+ "callLine": "Call 911 if you are in danger.",
+ "pendingText": "Steps for this type are waiting for a source check. Follow official orders and local news.",
+ "sources": [
+  {
+   "id": "cdc-get-inside",
+   "org": "CDC",
+   "title": "Get Inside",
+   "url": "https://www.cdc.gov/radiation-emergencies/response/get-inside.html",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "cdc-rad-safety",
+   "org": "CDC",
+   "title": "Preparing for a Radiation Emergency",
+   "url": "https://www.cdc.gov/radiation-emergencies/safety/index.html",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "ready-radiation",
+   "org": "Ready.gov (FEMA)",
+   "title": "Radiation Emergencies",
+   "url": "https://www.ready.gov/radiation",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "ready-home-fires",
+   "org": "Ready.gov (FEMA)",
+   "title": "Home Fires",
+   "url": "https://www.ready.gov/home-fires",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "ready-wildfires",
+   "org": "Ready.gov (FEMA)",
+   "title": "Wildfires",
+   "url": "https://www.ready.gov/wildfires",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "ready-chemical",
+   "org": "Ready.gov (FEMA)",
+   "title": "Chemical Emergencies",
+   "url": "https://www.ready.gov/chemical",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "cdc-chlorine",
+   "org": "CDC",
+   "title": "Chlorine fact sheet",
+   "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/chlorine.html",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "cdc-sip",
+   "org": "CDC",
+   "title": "Shelter in Place (chemical)",
+   "url": "https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "ready-earthquakes",
+   "org": "Ready.gov (FEMA)",
+   "title": "Earthquakes",
+   "url": "https://www.ready.gov/earthquakes",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "ready-hurricanes",
+   "org": "Ready.gov (FEMA)",
+   "title": "Hurricanes",
+   "url": "https://www.ready.gov/hurricanes",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "ready-tornadoes",
+   "org": "Ready.gov (FEMA)",
+   "title": "Tornadoes",
+   "url": "https://www.ready.gov/tornadoes",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "ready-floods",
+   "org": "Ready.gov (FEMA)",
+   "title": "Floods",
+   "url": "https://www.ready.gov/floods",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "ready-public-spaces",
+   "org": "Ready.gov (FEMA)",
+   "title": "Mass Gathering Incidents",
+   "url": "https://www.ready.gov/public-spaces",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "ready-explosions",
+   "org": "Ready.gov (FEMA)",
+   "title": "Explosions",
+   "url": "https://www.ready.gov/explosions",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "nws-fgz-flashflood",
+   "org": "NWS (NOAA)",
+   "title": "Flash Flood Safety (Flagstaff)",
+   "url": "https://www.weather.gov/fgz/FlashFlood",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "nws-floods-brochure",
+   "org": "NWS (NOAA)",
+   "title": "Floods brochure",
+   "url": "https://www.weather.gov/media/bis/Floods.pdf",
+   "retrieved": "2026-10-13"
+  },
+  {
+   "id": "team-guidance",
+   "org": "Team guidance",
+   "title": "Team guidance (approved by Chris 2026-10-13, not official wording)",
+   "url": "",
+   "retrieved": "2026-10-13"
+  }
+ ],
+ "entries": [
+  {
+   "id": "earthquake",
+   "title": "Earthquake",
+   "status": "sourced",
+   "hazardClass": "NONE",
+   "steps": [
+    {
+     "text": "Drop where you are onto hands and knees.",
+     "source": "ready-earthquakes",
+     "diagram": null
+    },
+    {
+     "text": "Cover your head and neck with one arm and hand. If a sturdy table or desk is nearby, crawl underneath it for shelter. If no shelter is nearby, crawl next to an interior wall (away from windows).",
+     "source": "ready-earthquakes",
+     "diagram": null
+    },
+    {
+     "text": "Hold until the shaking stops. If you are inside, stay and do not run outside; avoid doorways. If you're outside, stay there. Move to an open area away from buildings, trees, streetlights and power lines.",
+     "source": "ready-earthquakes",
+     "diagram": null
+    },
+    {
+     "text": "If you are in a damaged building, go outside and quickly move away from the building. Do not enter damaged buildings.",
+     "source": "ready-earthquakes",
+     "diagram": null
+    },
+    {
+     "text": "If you are in an area that may experience tsunamis, go inland or to higher ground immediately after the shaking stops.",
+     "source": "ready-earthquakes",
+     "diagram": null
+    }
+   ]
+  },
+  {
+   "id": "hurricane",
+   "title": "Hurricane",
+   "status": "sourced",
+   "hazardClass": "NONE",
+   "steps": [
+    {
+     "text": "If you live in a mandatory evacuation zone and local officials tell you to evacuate, do so immediately.",
+     "source": "ready-hurricanes",
+     "diagram": null
+    },
+    {
+     "text": "Take refuge in a designated storm shelter or an interior room for high winds.",
+     "source": "ready-hurricanes",
+     "diagram": null
+    },
+    {
+     "text": "Go to the highest level of the building if you are trapped by flooding. Do not climb into a closed attic. You may become trapped by rising flood water.",
+     "source": "ready-hurricanes",
+     "diagram": null
+    },
+    {
+     "text": "Do not walk, swim or drive through flood waters.",
+     "source": "ready-hurricanes",
+     "diagram": null
+    },
+    {
+     "text": "Do not wade in flood water, which can contain dangerous pathogens … Underground or downed power lines can electrically charge the water.",
+     "source": "ready-hurricanes",
+     "diagram": null
+    }
+   ]
+  },
+  {
+   "id": "tornado",
+   "title": "Tornado",
+   "status": "sourced",
+   "hazardClass": "NONE",
+   "steps": [
+    {
+     "text": "Immediately go to a safe location that you have identified.",
+     "source": "ready-tornadoes",
+     "diagram": null
+    },
+    {
+     "text": "…a safe room built using FEMA criteria or a storm shelter built to ICC 500 standards. The next best protection is a small, interior, windowless room or basement on the lowest level of a sturdy building.",
+     "source": "ready-tornadoes",
+     "diagram": null
+    },
+    {
+     "text": "Stay away from windows, doors, and outside walls. Protect yourself by covering your head or neck with your arms and putting materials such as furniture and blankets around or on top of you.",
+     "source": "ready-tornadoes",
+     "diagram": null
+    },
+    {
+     "text": "In a car: if the tornado is visible, far away, and the traffic is light, you may be able to drive out of its path by moving at right angles to the tornado. Otherwise stay in the car with the seat belt on. Put your head down below the windows.",
+     "source": "ready-tornadoes",
+     "diagram": null
+    },
+    {
+     "text": "Avoid seeking shelter under bridges, which can create deadly traffic hazards while offering little protection against flying debris.",
+     "source": "ready-tornadoes",
+     "diagram": null
+    }
+   ],
+   "note": "Tornado shelter only. Never use the lowest-level shelter for a chemical leak (go high)."
+  },
+  {
+   "id": "flood",
+   "title": "Flood",
+   "status": "sourced",
+   "hazardClass": "NONE",
+   "steps": [
+    {
+     "text": "Evacuate immediately, if told to do so. Never drive around barricades.",
+     "source": "ready-floods",
+     "diagram": null
+    },
+    {
+     "text": "Do not walk, swim or drive through flood waters.",
+     "source": "ready-floods",
+     "diagram": null
+    },
+    {
+     "text": "Stay off bridges over fast-moving water.",
+     "source": "ready-floods",
+     "diagram": null
+    },
+    {
+     "text": "Stay inside your car if it is trapped in rapidly moving water. Get on the roof if water is rising inside the car.",
+     "source": "ready-floods",
+     "diagram": null
+    },
+    {
+     "text": "Get to the highest level if trapped in a building. Only get on the roof if necessary and once there, signal for help. Do not climb into a closed attic to avoid getting trapped by rising floodwater.",
+     "source": "ready-floods",
+     "diagram": null
+    }
+   ]
+  },
+  {
+   "id": "wildfire",
+   "title": "Wildfire",
+   "status": "sourced",
+   "hazardClass": "SMOKE",
+   "steps": [
+    {
+     "text": "Smoke outside and not ordered to leave: choose a room to close off from outside air and set up a portable air cleaner or filter.",
+     "source": "ready-wildfires",
+     "diagram": null
+    },
+    {
+     "text": "Use an N95 mask to protect yourself from smoke inhalation.",
+     "source": "ready-wildfires",
+     "diagram": null
+    },
+    {
+     "text": "Only inside a burning building: drop down to the floor and crawl low, under any smoke, to your exit. Heavy smoke and poisonous gases collect first along the ceiling.",
+     "source": "ready-home-fires",
+     "diagram": null
+    }
+   ]
+  },
+  {
+   "id": "radiation",
+   "title": "Radiation",
+   "status": "sourced",
+   "hazardClass": "RADIATION",
+   "steps": [
+    {
+     "text": "Get inside, stay inside, and stay tuned.",
+     "source": "cdc-rad-safety",
+     "diagram": null
+    },
+    {
+     "text": "Go deep: once inside, go to the basement or the middle of the building. Radioactive material settles on the outside of buildings.",
+     "source": "cdc-get-inside",
+     "diagram": null
+    },
+    {
+     "text": "Brick or concrete multi-story buildings or basements are best, but being inside any building is safer than being outside.",
+     "source": "cdc-get-inside",
+     "diagram": null
+    },
+    {
+     "text": "Stay in the most protective place for the first 24 hours, unless threatened by an immediate hazard such as fire, a gas leak, building collapse, or serious injury.",
+     "source": "ready-radiation",
+     "diagram": null
+    },
+    {
+     "text": "Outside at a blast: lie face down to protect exposed skin from the heat and flying debris. After the shockwave passes, go inside the nearest building as quickly as possible.",
+     "source": "ready-radiation",
+     "diagram": null
+    }
+   ]
+  },
+  {
+   "id": "chemical_leak",
+   "title": "Chemical leak",
+   "status": "sourced",
+   "hazardClass": "HEAVY_GAS",
+   "steps": [
+    {
+     "text": "Outside: move away immediately: move crosswind (sideways to the wind), then upwind of the source.",
+     "source": "ready-chemical",
+     "diagram": null
+    },
+    {
+     "text": "Then find the closest building to shelter in place.",
+     "source": "ready-chemical",
+     "diagram": null
+    },
+    {
+     "text": "Inside: use an above-ground room with as few openings as possible, on the highest floor possible.",
+     "source": "cdc-sip",
+     "diagram": null
+    },
+    {
+     "text": "If you cannot get away, go to the highest ground possible. Some gases, like chlorine, are heavier than air and sink. Unknown chemical: treat it the same way: go up, and move crosswind (sideways to the wind), then upwind.",
+     "source": "cdc-chlorine",
+     "diagram": null
+    }
+   ]
+  },
+  {
+   "id": "power_plant_failure",
+   "title": "Power plant failure",
+   "status": "sourced",
+   "hazardClass": "RADIATION",
+   "note": "Nuclear plant or reported radiation release. Steps for a non-nuclear plant are waiting for a source check.",
+   "steps": [
+    {
+     "text": "Nuclear plant or radiation release reported: get inside, stay inside, and stay tuned.",
+     "source": "cdc-rad-safety",
+     "diagram": null
+    },
+    {
+     "text": "Go to the basement or the middle of the building.",
+     "source": "cdc-get-inside",
+     "diagram": null
+    },
+    {
+     "text": "Stay in the most protective place for the first 24 hours, unless threatened by an immediate hazard such as fire, a gas leak, building collapse, or serious injury.",
+     "source": "ready-radiation",
+     "diagram": null
+    }
+   ]
+  },
+  {
+   "id": "war_attack",
+   "title": "War / terror attack",
+   "status": "sourced",
+   "hazardClass": "NONE",
+   "steps": [
+    {
+     "text": "Run to Safety - Seek safety. Getting away from the attacker is the top priority. Leave your belongings behind and get away.",
+     "source": "ready-public-spaces",
+     "diagram": null
+    },
+    {
+     "text": "Cover and hide if you can't evacuate. Find a place to hide out of view of the attacker and put a solid barrier between yourself and the threat if possible. Lock and block the doors, close blinds and turn off lights. Keep silent.",
+     "source": "ready-public-spaces",
+     "diagram": null
+    },
+    {
+     "text": "Fight only as a last resort.",
+     "source": "ready-public-spaces",
+     "diagram": null
+    },
+    {
+     "text": "Call 9-1-1 when you are safe and describe the attacker, location and weapons. Keep hands visible and empty. Follow law enforcement's instructions and evacuate in the direction they tell you to go.",
+     "source": "ready-public-spaces",
+     "diagram": null
+    },
+    {
+     "text": "Explosion: if things are falling around you, get under a sturdy table or desk. If it is safe to do so, leave the area as quickly as possible. Check for fire and other hazards. Stay low if there is smoke. Do not use elevators.",
+     "source": "ready-explosions",
+     "diagram": null
+    }
+   ],
+   "note": "Weapons and explosions. Nuclear detonation is under Radiation."
+  },
+  {
+   "id": "riot",
+   "title": "Riot",
+   "status": "sourced",
+   "hazardClass": "NONE",
+   "steps": [
+    {
+     "text": "Stay alert to what's around you.",
+     "source": "ready-public-spaces",
+     "diagram": null
+    },
+    {
+     "text": "Have an exit plan.",
+     "source": "ready-public-spaces",
+     "diagram": null
+    },
+    {
+     "text": "Follow police directions.",
+     "source": "ready-public-spaces",
+     "diagram": null
+    },
+    {
+     "text": "Trust your gut, and use your better judgment on what your next move should be. (Team guidance, not official wording.)",
+     "source": "team-guidance",
+     "diagram": null
+    }
+   ],
+   "note": "Ready.gov crowd safety (ready.gov/public-spaces) + team guidance."
+  },
+  {
+   "id": "dam_break",
+   "title": "Dam break",
+   "status": "sourced",
+   "hazardClass": "NONE",
+   "note": "Flash floods come from heavy rain, dam break, levee failure, rapid snowmelt, and ice jams (NWS). The UPHILL arrow is app routing guidance, not official wording. Stalled in rising water: leave the car for high ground. Swept in fast water: stay in, roof if water rises inside.",
+   "steps": [
+    {
+     "text": "Get out of the danger zone and move to higher ground immediately!",
+     "source": "nws-fgz-flashflood",
+     "diagram": null
+    },
+    {
+     "text": "Don't waste time trying to save personal property. Act quickly! Your margin of safety may be counted in seconds.",
+     "source": "nws-fgz-flashflood",
+     "diagram": null
+    },
+    {
+     "text": "You may hear a roaring sound upstream that may be a flood wave moving rapidly toward you. Head immediately for higher ground.",
+     "source": "nws-floods-brochure",
+     "diagram": null
+    },
+    {
+     "text": "Do not cross rain-swollen streams!",
+     "source": "nws-fgz-flashflood",
+     "diagram": null
+    },
+    {
+     "text": "If the vehicle stalls, leave it immediately and move to higher ground.",
+     "source": "nws-floods-brochure",
+     "diagram": null
+    }
+   ]
+  },
+  {
+   "id": "grid_down",
+   "title": "Power grid outage",
+   "status": "pending",
+   "hazardClass": "NONE",
+   "steps": []
+  },
+  {
+   "id": "water_outage",
+   "title": "Water system out",
+   "status": "pending",
+   "hazardClass": "NONE",
+   "steps": []
+  },
+  {
+   "id": "emp",
+   "title": "EMP / solar storm",
+   "status": "pending",
+   "hazardClass": "NONE",
+   "steps": []
+  }
+ ]
+}

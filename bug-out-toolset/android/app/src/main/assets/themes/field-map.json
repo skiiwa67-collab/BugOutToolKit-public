@@ -1,0 +1,153 @@
+{
+ "$schema": "../../theme-template/theme-template.json",
+ "id": "stock_field_map",
+ "name": "Field Map",
+ "creator": "BugOutToolKit",
+ "source": "topo olive/khaki with contour lines (rule color, 0.6dp / 1.2dp index)",
+ "functional": "$ref:functional-locked.json",
+ "colors": {
+  "bg": "#B9C99A",
+  "bg2": "#ACBD8B",
+  "panel": "#E8E2C4",
+  "ink": "#2E3320",
+  "ink2": "#454B30",
+  "rule": "#857F55",
+  "road": "#EAF1D3",
+  "road2": "#DCE6BE",
+  "water": "#84ADA5",
+  "banner": "#3A4128",
+  "bannertxt": "#EDE8CC",
+  "casing": "#0E1116",
+  "shield": "#FFFDF0",
+  "accent": "#5A4A1E",
+  "motorway": "#7C74FF",
+  "trunk": "#9C6716",
+  "hwy_casing": "#232A18",
+  "street_casing": "#97A876"
+ },
+ "shield_text": "#1A120A",
+ "map_label": "#232A18",
+ "speed_limit_sign": {
+  "fill": "#FFFFFF",
+  "text": "#000000"
+ },
+ "type": {
+  "header": "Roboto",
+  "body": "Roboto",
+  "body_min_sp": 14,
+  "road_label_sp": 14,
+  "speed_numeral_sp": 38
+ },
+ "tap_dp": {
+  "min": 48,
+  "critical": 64
+ },
+ "ornament": {
+  "textures": false,
+  "contours": true,
+  "over_map_data": false
+ },
+ "low_power": {
+  "flat": true,
+  "textures": false,
+  "sfumato": false
+ },
+ "hazard_encoding": {
+  "triangle": true,
+  "border_dp": 3,
+  "text_label": true,
+  "mandatory": false
+ },
+ "nav_labels": {
+  "sp": 14,
+  "abbreviations": false
+ },
+ "theme_name_display": {
+  "picker": true,
+  "toast_ms": 2000,
+  "map_banner": false
+ },
+ "functional_exceptions": [
+  {
+   "item": "highway vs over_limit_fg",
+   "name": "FIELD-OL-1",
+   "exception": "v3-b: highway #9C6716 sits dE2000 9.7 from the protected over-limit speed text #7A5000; no ochre highway that passes the v3 floors reaches 15 (best 13.0). The over-limit colour is drawn only in the speed cluster (over-tab with 4dp halo and 2dp border, SpeedDial.kt:208; sign and dial), never on a road line, so road vs text is screen adjacency only. Speedometer token unchanged."
+  }
+ ],
+ "chips": {
+  "chip_bg": "#E8E2C4",
+  "chip_fg": "#2E3320",
+  "chip_border": "#262A1B",
+  "chip_icon": "#2E3320"
+ },
+ "eta_fg": "#2A6234",
+ "over_limit_fg": "#7A5000",
+ "satellite_best_guess": {
+  "status": "PROVISIONAL",
+  "note": "Best guess per Chris 2026-10-21 (SATELLITE-BEST-GUESS-RULE.md). Satellite view not live; replaced later by outline/color logic. Do not tune further.",
+  "route_casing": "#0B0D12",
+  "route_casing_extra_width_dp": 4,
+  "route_core": "locked functional route colors (unchanged)",
+  "label_text": "#FFFFFF",
+  "label_halo": "#0B0D12",
+  "label_halo_width_dp": 3,
+  "label_scrim": {
+   "enabled_default": false,
+   "color": "#0B0D12",
+   "opacity": 0.45,
+   "corner_dp": 4
+  },
+  "shield_casing": "#0B0D12",
+  "marker_casing": "#0B0D12",
+  "preview_rule": "any satellite mock uses a synthetic texture labeled 'synthetic, not real imagery'"
+ },
+ "you_label": {
+  "bg": "#56B4E9",
+  "fg": "#0B0D12",
+  "border": "#0B0D12",
+  "border_dp": 1
+ },
+ "map_pin": {
+  "fill": "#FFFFFF",
+  "keyline": "#0B0D12"
+ },
+ "route_nav": {
+  "color": "#005A8C",
+  "casing": "#FFFFFF",
+  "rim": "#0E1116",
+  "name": "deep routing blue",
+  "style": "solid",
+  "width": {
+   "zoom_dp": {
+    "10": 4,
+    "13": 5,
+    "16": 6,
+    "18": 7
+   },
+   "rule": "vc117 (Da Vinci dbb16467): solid core; inner ring (casing) +2dp per side; outer rim +1dp per side beyond the ring; width = min(core + selected 1 + 3D 1, 8); no glow in 3D",
+   "casing_extra_dp_per_side": 2,
+   "rim_extra_dp_per_side": 1
+  },
+  "satellite": {
+   "color": "#FFF6C4",
+   "casing": "#0B0D12"
+  },
+  "z_order": "above errand+family, below bug-out"
+ },
+ "route_shield": {
+  "style": "mutcd",
+  "interstate": {
+   "bg": "#033977",
+   "fg": "#FFFFFF",
+   "border": "#0E1116",
+   "border_dp": 1
+  },
+  "us_state": {
+   "bg": "#FFFFFF",
+   "fg": "#000000",
+   "border": "#0E1116",
+   "border_dp": 1
+  }
+ },
+ "status_warn_fg": "#7A5000"
+}
